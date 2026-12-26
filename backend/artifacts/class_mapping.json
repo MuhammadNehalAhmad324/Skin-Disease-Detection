@@ -1,0 +1,108 @@
+[
+  {
+    "index": 0,
+    "id": "acne",
+    "display": "Acne",
+    "risk": "Low"
+  },
+  {
+    "index": 1,
+    "id": "cellulitis",
+    "display": "Cellulitis",
+    "risk": "High"
+  },
+  {
+    "index": 2,
+    "id": "dark_spots_or_hyperpigmentation",
+    "folder": "dark_spots or Hyperpigmentation",
+    "display": "Dark Spots / Hyperpigmentation",
+    "risk": "Low"
+  },
+  {
+    "index": 3,
+    "id": "eczema",
+    "folder": "Eczema",
+    "display": "Eczema",
+    "risk": "Medium"
+  },
+  {
+    "index": 4,
+    "id": "herpes",
+    "folder": "Herpes",
+    "display": "Herpes",
+    "risk": "Medium"
+  },
+  {
+    "index": 5,
+    "id": "impetigo",
+    "folder": "Impetigo",
+    "display": "Impetigo",
+    "risk": "Medium"
+  },
+  {
+    "index": 6,
+    "id": "normal",
+    "display": "Normal Skin",
+    "risk": "Low"
+  },
+  {
+    "index": 7,
+    "id": "psoriasis",
+    "folder": "Psoriasis",
+    "display": "Psoriasis",
+    "risk": "Medium"
+  },
+  {
+    "index": 8,
+    "id": "rashes",
+    "folder": "Rashes",
+    "display": "Rashes",
+    "risk": "Medium"
+  },
+  {
+    "index": 9,
+    "id": "ringworm",
+    "folder": "Ringworm",
+    "display": "Ringworm",
+    "risk": "Medium"
+  },
+  {
+    "index": 10,
+    "id": "rosacea",
+    "folder": "Rosacea",
+    "display": "Rosacea",
+    "risk": "Low"
+  },
+  {
+    "index": 11,
+    "id": "scabies",
+    "folder": "Scabies",
+    "display": "Scabies",
+    "risk": "Medium"
+  },
+  {
+    "index": 12,
+    "id": "skin_cancer",
+    "display": "Skin Cancer (Melanoma / Carcinoma)",
+    "risk": "High"
+  },
+  {
+    "index": 13,
+    "id": "urticaria_hives",
+    "display": "Urticaria / Hives",
+    "risk": "Medium"
+  },
+  {
+    "index": 14,
+    "id": "vitiligo",
+    "folder": "Vitiligo",
+    "display": "Vitiligo",
+    "risk": "Low"
+  },
+  {
+    "index": 15,
+    "id": "wrinkle",
+    "display": "Wrinkle",
+    "risk": "Low"
+  }
+]

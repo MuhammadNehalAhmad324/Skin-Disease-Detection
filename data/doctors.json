@@ -1,0 +1,10 @@
+[
+  {"name":"Lahore Skin Clinic","specialty":"Dermatology","address":"Gulberg III, Lahore","phone":"+92 42 3571 2200","lat":31.5204,"lng":74.3587,"rating":4.7,"verified":false},
+  {"name":"DermaCare Lahore","specialty":"Dermatology","address":"DHA Phase 5, Lahore","phone":"+92 321 456 7812","lat":31.4697,"lng":74.4100,"rating":4.6,"verified":false},
+  {"name":"Skin Health Centre","specialty":"Dermatology","address":"Johar Town, Lahore","phone":"+92 42 3529 1188","lat":31.4697,"lng":74.2728,"rating":4.5,"verified":false},
+  {"name":"Cosmoderma Clinic","specialty":"Dermatology","address":"Model Town, Lahore","phone":"+92 300 884 1910","lat":31.4837,"lng":74.3260,"rating":4.4,"verified":false},
+  {"name":"Mayo Dermatology Unit","specialty":"Dermatology","address":"Anarkali, Lahore","phone":"+92 42 9921 1100","lat":31.5656,"lng":74.3142,"rating":4.3,"verified":false},
+  {"name":"Rashid Skin & Laser","specialty":"Dermatology","address":"Wapda Town, Lahore","phone":"+92 333 778 4201","lat":31.4436,"lng":74.2732,"rating":4.2,"verified":false},
+  {"name":"Bahria Dermatology Clinic","specialty":"Dermatology","address":"Bahria Town, Lahore","phone":"+92 301 905 4412","lat":31.3650,"lng":74.1850,"rating":4.6,"verified":false},
+  {"name":"Shadman Skin Centre","specialty":"Dermatology","address":"Shadman, Lahore","phone":"+92 42 3742 6690","lat":31.5415,"lng":74.3310,"rating":4.1,"verified":false}
+]

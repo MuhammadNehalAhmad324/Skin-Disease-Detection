@@ -1,0 +1,24 @@
+{
+  "model_file": "advanced_classifier.joblib",
+  "input_features": 100,
+  "classes": [
+    "acne",
+    "cellulitis",
+    "dark_spots_or_hyperpigmentation",
+    "eczema",
+    "herpes",
+    "impetigo",
+    "normal",
+    "psoriasis",
+    "rashes",
+    "ringworm",
+    "rosacea",
+    "scabies",
+    "skin_cancer",
+    "urticaria_hives",
+    "vitiligo",
+    "wrinkle"
+  ],
+  "abstention_threshold": 0.35,
+  "calibrated": true
+}

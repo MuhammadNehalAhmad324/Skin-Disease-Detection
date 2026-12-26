@@ -1,0 +1,1446 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkinSense - Personal Skin Health Companion</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- React & ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+    :root { color-scheme: dark; --navy:#0B1220; --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.12); --glass-border:rgba(255,255,255,.14); --glass-shadow:0 8px 32px rgba(0,0,0,.4); --blur:20px; }
+    html, body { background:#0B1220 !important; color:#E5ECF6 !important; }
+    body { font-family: 'DM Sans', sans-serif; padding-bottom:96px; }
+    body.bg-slate-50 { background:#0B1220 !important; }
+    body::before, body::after { content:""; position:fixed; z-index:-1; width:320px; height:320px; border-radius:999px; filter:blur(100px); opacity:.35; pointer-events:none; }
+    body::before { left:-100px; top:40px; background:#2563EB; box-shadow:650px 420px 0 #14B8A6; }
+    body::after { right:-110px; bottom:-80px; background:#7C3AED; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+    .glass { background: var(--glass); backdrop-filter: blur(var(--blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--blur)) saturate(140%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+    @supports not (backdrop-filter: blur(1px)) { .glass { background:rgba(19,28,46,.92); } }
+    main .bg-white.rounded-2xl, main .bg-white.rounded-xl, .bg-slate-50 { background:var(--glass) !important; backdrop-filter:blur(var(--blur)) saturate(140%); -webkit-backdrop-filter:blur(var(--blur)) saturate(140%); border-color:var(--glass-border) !important; box-shadow:var(--glass-shadow); color:#f8fafc; }
+    main .bg-white.rounded-2xl, main .bg-white.rounded-xl { transition:transform .2s ease, background .2s ease, border-color .2s ease; }
+    main .bg-white.rounded-2xl:hover, main .bg-white.rounded-xl:hover { transform:translateY(-2px); background:var(--glass-strong) !important; border-color:rgba(125,211,252,.35) !important; }
+    main .text-slate-900, main .text-slate-800, main .text-slate-700 { color:#f8fafc !important; }
+    main .text-slate-600, main .text-slate-500, main .text-slate-400 { color:#9FB0C7 !important; }
+    main .text-white { color:#FFFFFF !important; }
+    .glass-hover { transition:transform .2s ease, background .2s ease, border-color .2s ease; }
+    .glass-hover:hover { transform:translateY(-2px); background:var(--glass-strong); border-color:rgba(125,211,252,.35); }
+    @media (prefers-reduced-motion: reduce) { .glass-hover { transition:none; } }
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+  <style id="skinsense-light-refresh">
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:light;--page:#F4F6F8;--ink:#0F1B2D;--muted:#64748B;--teal:#0B6660;--teal-dark:#0F2F3A;--line:#E2E8F0;--card:#FFFFFF;--radius:16px}
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{min-height:100%;background:var(--page)!important;color:var(--ink)!important}
+    body{margin:0;padding-bottom:0!important;font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-size:14px}
+    body::before,body::after{display:none!important}
+    h1,h2,h3,h4{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:-.035em}
+    button,input,select,textarea{font:inherit}
+    button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #62B7AD!important;outline-offset:2px}
+    #root{min-height:100vh;background:var(--page)}
+    #root>main.bg-slate-950{background:var(--page)!important}
+    .glass{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 4px 18px rgba(15,27,45,.045)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--ink)!important}
+    main .bg-white.rounded-2xl,main .bg-white.rounded-xl,main .bg-slate-50{background:#fff!important;border-color:var(--line)!important;box-shadow:0 4px 18px rgba(15,27,45,.045)!important;backdrop-filter:none!important;color:var(--ink)!important}
+    main .bg-white.rounded-2xl:hover,main .bg-white.rounded-xl:hover{transform:none;background:#fff!important;border-color:#CAD5DE!important}
+    main .text-slate-900,main .text-slate-800,main .text-slate-700{color:var(--ink)!important}
+    main .text-slate-600,main .text-slate-500,main .text-slate-400{color:var(--muted)!important}
+    main .text-white{color:var(--ink)!important}
+    main .text-teal-300,main .text-teal-100,main .text-cyan-200{color:var(--teal)!important}
+    .patient-shell{min-height:100vh;padding:0 0 0 252px;background:var(--page);color:var(--ink)}
+    .patient-sidebar{position:fixed;z-index:50;inset:0 auto 0 0;width:252px;padding:24px 16px 16px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column}
+    .sidebar-brand{display:flex;align-items:center;gap:11px;padding:0 10px 25px}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--teal-dark);color:white;display:grid;place-items:center;font-size:20px;font-weight:800}.sidebar-brand b{display:block;font-size:15px;letter-spacing:-.03em}.sidebar-brand small,.sidebar-account small{display:block;color:#748196;font-size:10px;margin-top:2px}
+    .sidebar-label{padding:0 11px;margin:3px 0 9px;color:#91A0B2;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .sidebar-link{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;margin:2px 0;border:0;border-radius:11px;background:transparent;color:#58677A;text-align:left;font-size:13px;font-weight:650}
+    .sidebar-link:hover{background:#F2F7F7;color:var(--teal)}.sidebar-link.active{background:#E8F3F1;color:var(--teal);font-weight:800}.sidebar-link.active svg{stroke-width:2.4}
+    .sidebar-account{margin-top:auto;padding:14px 8px 2px;border-top:1px solid var(--line);display:flex;align-items:center;gap:9px}.sidebar-account b{display:block;max-width:135px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.sidebar-account button{margin-left:auto;border:0;background:#F1F5F7;border-radius:9px;width:32px;height:32px;color:#516173}.account-dot{width:9px;height:9px;background:#36A58C;border-radius:50%;box-shadow:0 0 0 3px #E3F4EF}
+    .patient-shell>header{position:sticky;top:0;height:68px;background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--line);box-shadow:none!important;backdrop-filter:blur(12px)!important}
+    .patient-shell>header>div{max-width:1280px!important;height:68px!important;padding-left:30px!important;padding-right:30px!important}
+    .patient-shell>header .text-white{color:var(--ink)!important}.patient-shell>header button{border-color:var(--line)!important;color:var(--ink)!important;background:#fff!important}.patient-shell>header button:hover{background:#F1F7F6!important;color:var(--teal)!important}.patient-shell>header button[aria-label="Open menu"]{display:none}
+    .patient-shell>main{width:min(100%,1280px);max-width:1280px!important;padding:28px 32px 56px!important}
+    .patient-shell .glass{border-radius:var(--radius)!important}
+    .patient-shell .glass-hover:hover{transform:translateY(-1px);border-color:#B7D7D2!important}
+    .skin-hero{background:var(--teal-dark)!important;color:white!important;border:0;box-shadow:0 12px 28px rgba(15,47,58,.12)}.skin-hero h3,.skin-hero .text-white{color:#fff!important}.skin-hero p{color:#D7E7E8!important}.skin-hero .primary-scan{background:white!important;color:var(--teal)!important}.skin-hero .primary-scan:hover{background:#E8F3F1!important;transform:translateY(-1px)}
+    .surface-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 18px rgba(15,27,45,.045)}.empty-state{background:#F8FAFB;border:1px dashed #D5DEE5}.empty-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#E8F3F1;color:var(--teal)}.recent-record:hover{background:#F8FAFB}.secondary-action:hover{background:#E8F3F1;border-color:#B7D7D2}
+    .mobile-bottom-nav{display:none}
+    .patient-shell .bg-sky-600,.patient-shell .bg-sky-500{background:var(--teal)!important}.patient-shell .hover\:bg-sky-700:hover{background:#084C48!important}.patient-shell .text-sky-600,.patient-shell .text-sky-700,.patient-shell .text-sky-800{color:var(--teal)!important}.patient-shell .border-sky-200,.patient-shell .border-sky-300{border-color:#B8D8D3!important}
+    .patient-shell main [class*="text-[#9FB0C7]"]{color:#64748B!important}.patient-shell main [class*="text-[#E5ECF6]"]{color:#425267!important}.patient-shell main [class*="text-teal-300"]{color:#0B6660!important}
+    .patient-shell input,.patient-shell select,.patient-shell textarea{color:var(--ink);background:#fff;border-color:#D7E0E7;border-radius:10px}.patient-shell input::placeholder,.patient-shell textarea::placeholder{color:#8996A6}
+    .doctor-record,.admin-record{background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+    body:has(.min-h-screen.bg-slate-100) .bg-slate-100{background:var(--page)!important}
+    body:has(.min-h-screen.bg-slate-100) header.bg-slate-900,body:has(.min-h-screen.bg-slate-100) header.bg-slate-950{background:var(--teal-dark)!important}
+    body:has(.min-h-screen.bg-slate-100) main .bg-white{background:#fff!important;color:var(--ink)!important;border-color:var(--line)!important}
+    body:has(.min-h-screen.bg-slate-100) main .text-slate-900,body:has(.min-h-screen.bg-slate-100) main .text-slate-800,body:has(.min-h-screen.bg-slate-100) main .text-slate-700{color:var(--ink)!important}
+    body:has(.min-h-screen.bg-slate-100) main .text-slate-600,body:has(.min-h-screen.bg-slate-100) main .text-slate-500{color:var(--muted)!important}
+    body:has(.min-h-screen.bg-slate-100) input,body:has(.min-h-screen.bg-slate-100) textarea{background:#fff;color:var(--ink);border-color:var(--line);border-radius:10px}
+    @media(max-width:850px){.patient-shell{padding:0 0 84px}.patient-sidebar{display:none}.patient-shell>header{height:60px}.patient-shell>header>div{height:60px!important;padding-left:16px!important;padding-right:16px!important}.patient-shell>main{padding:20px 16px 34px!important}.mobile-bottom-nav{display:flex;position:fixed;inset:auto 0 0;z-index:60;min-height:68px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));gap:2px;background:rgba(255,255,255,.98);border-top:1px solid var(--line);box-shadow:0 -5px 18px rgba(15,27,45,.06)}.mobile-nav-item{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px;border:0;border-radius:9px;background:transparent;color:#667589;font-size:9px;font-weight:700}.mobile-nav-item.active{color:var(--teal);background:#E8F3F1}.mobile-nav-item span{white-space:nowrap}.patient-shell .home-overview{gap:16px}.skin-hero{padding:24px!important}.patient-shell .grid{min-width:0}.patient-shell>header .hidden.sm\:block{display:block!important;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+    @media(max-width:430px){.mobile-nav-item{font-size:8px}.patient-shell>main{padding-left:12px!important;padding-right:12px!important}.home-overview h2{font-size:27px}.skin-hero h3{font-size:29px!important}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body class="antialiased font-sans">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const BODY_AREAS = [
+      "Face / Head", "Neck", "Chest / Torso", "Back",
+      "Arms / Hands", "Legs / Feet", "Genital / Groin area",
+      "Generalized / All over", "Other / Not sure"
+    ];
+
+    const SYMPTOM_OPTIONS = [
+      { id: "itching", label: "Itching / Pruritus" },
+      { id: "pain", label: "Pain / Tenderness" },
+      { id: "burning", label: "Burning sensation" },
+      { id: "bleeding", label: "Bleeding / Oozing" },
+      { id: "scaling", label: "Scaling / Flaking" },
+      { id: "none", label: "None of these" }
+    ];
+
+    const EMERGENCY_RED_FLAGS = [
+      { id: "trouble_breathing", label: "Trouble breathing or shortness of breath" },
+      { id: "face_lip_swelling", label: "Swelling of lips, face, tongue, or throat" },
+      { id: "rapid_spread_fever", label: "Rapidly spreading redness with fever or chills" },
+      { id: "rash_near_eyes", label: "Rash or blister involving the eye area" },
+      { id: "heavy_bleeding", label: "Heavy or uncontrollable bleeding" }
+    ];
+
+    const SUGGESTED_PROMPTS = [
+      "What questions should I ask my doctor?",
+      "What warning signs indicate a worsening condition?",
+      "How should I care for this area before my doctor visit?",
+      "What is the difference between eczema and psoriasis?"
+    ];
+
+    function Icon({ name, className = "w-6 h-6" }) {
+      const paths = { home:"M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-6h6v6", scan:"M4 7V5a1 1 0 011-1h2m8 0h2a1 1 0 011 1v2m0 10v2a1 1 0 01-1 1h-2m-8 0H5a1 1 0 01-1-1v-2M8 12h8M12 8v8", history:"M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z", pin:"M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z", upload:"M12 16V4m0 0L8 8m4-4 4 4M5 14v5a1 1 0 001 1h12a1 1 0 001-1v-5", spark:"M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z", assistant:"M8 10h8M8 14h5m-7 7 2.5-3H19a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v11a2 2 0 002 2h1z", appointments:"M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 011 1v14H4V6a1 1 0 011-1zm3 8h3v3H8z", file:"M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h6", shield:"M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4zm-3 9 2 2 4-4", alert:"M12 9v4m0 4h.01M10.3 4.6 2.4 18a1.9 1.9 0 001.7 3h15.8a1.9 1.9 0 001.7-3L13.7 4.6a2 2 0 00-3.4 0z", lightbulb:"M9 18h6m-5 3h4m-5-7a5 5 0 118-3c0 1.8-1 3-2 4H9c-1-1-2-2-2-4", book:"M4 19a2 2 0 012-2h5V5H6a2 2 0 00-2 2v12zm16 0a2 2 0 00-2-2h-5V5h5a2 2 0 012 2v12z"};
+      return <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d={paths[name] || paths.spark}/></svg>;
+    }
+
+    function App() {
+      const [currentUser,setCurrentUser]=useState(null);
+      const [authReady,setAuthReady]=useState(false);
+      useEffect(()=>{fetch('/api/auth/me').then(r=>r.ok?r.json():null).then(d=>setCurrentUser(d?.user||null)).catch(()=>setCurrentUser(null)).finally(()=>setAuthReady(true));},[]);
+      const signOut=async()=>{await fetch('/api/auth/logout',{method:'POST'});setCurrentUser(null);};
+      if(!authReady) return <div className="min-h-screen grid place-items-center bg-slate-950 text-white">Loading secure sessionâ€¦</div>;
+      if(!currentUser) return <AuthScreen onAuthenticated={setCurrentUser}/>;
+      if(currentUser.role==='doctor') return <DoctorDashboard user={currentUser} onSignOut={signOut}/>;
+      if(currentUser.role==='admin') return <AdminDashboard user={currentUser} onSignOut={signOut}/>;
+      return <PatientApp currentUser={currentUser} onSignOut={signOut}/>;
+    }
+
+    function AuthScreen({onAuthenticated}) {
+      const [portal,setPortal]=useState('user'),[mode,setMode]=useState('login'),[email,setEmail]=useState(''),[name,setName]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+      const selectPortal=(value)=>{setPortal(value);setMode('login');setError('')};
+      const submit=async(e)=>{e.preventDefault();setBusy(true);setError('');try{const payload={email,password};if(mode==='signup')payload.display_name=name;else payload.portal=portal;const resp=await fetch(`/api/auth/${mode}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await resp.json();if(!resp.ok)throw new Error(data.detail||'Sign-in failed.');onAuthenticated(data.user);}catch(err){setError(err.message)}finally{setBusy(false)}};
+      return <main className="min-h-screen grid place-items-center bg-slate-950 p-4"><form onSubmit={submit} className="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl space-y-4 text-slate-800"><div><p className="text-xs font-bold uppercase tracking-widest text-sky-600">SkinSense secure access</p><h1 className="mt-1 text-2xl font-black">Choose your portal</h1><div className="mt-3 grid grid-cols-3 gap-2"><button type="button" onClick={()=>selectPortal('user')} className={`rounded-lg border p-3 font-bold ${portal==='user'?'border-sky-500 bg-sky-50 text-sky-800':'border-slate-200'}`}>Patient</button><button type="button" onClick={()=>selectPortal('doctor')} className={`rounded-lg border p-3 font-bold ${portal==='doctor'?'border-sky-500 bg-sky-50 text-sky-800':'border-slate-200'}`}>Doctor</button><button type="button" onClick={()=>selectPortal('admin')} className={`rounded-lg border p-3 font-bold ${portal==='admin'?'border-sky-500 bg-sky-50 text-sky-800':'border-slate-200'}`}>Admin</button></div><p className="mt-2 text-sm text-slate-500">{portal==='user'?'Patients can create an account here.':portal==='doctor'?'Doctor accounts are issued by an administrator.':'Administrator accounts are created from the local seed script.'}</p></div>{mode==='signup'&&portal==='user'&&<label className="block text-sm font-semibold">Full name<input required value={name} onChange={e=>setName(e.target.value)} className="mt-1 w-full rounded-lg border p-3" autoComplete="name"/></label>}<label className="block text-sm font-semibold">Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} className="mt-1 w-full rounded-lg border p-3" autoComplete="email"/></label><label className="block text-sm font-semibold">Password<input type="password" required minLength={mode==='signup'?10:1} value={password} onChange={e=>setPassword(e.target.value)} className="mt-1 w-full rounded-lg border p-3" autoComplete={mode==='login'?'current-password':'new-password'}/>{mode==='signup'&&<span className="text-xs font-normal text-slate-500">At least 10 characters.</span>}</label>{error&&<p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}<button disabled={busy} className="w-full rounded-lg bg-sky-600 p-3 font-bold text-white disabled:opacity-50">{busy?'Please waitâ€¦':mode==='login'?'Sign in':'Create patient account'}</button>{portal==='user'&&<button type="button" onClick={()=>{setMode(mode==='login'?'signup':'login');setError('')}} className="w-full text-sm font-semibold text-sky-700">{mode==='login'?"New patient? Create an account":"Already have an account? Sign in"}</button>}</form></main>;
+      return <main className="min-h-screen grid place-items-center bg-slate-950 p-4"><form onSubmit={submit} className="w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl space-y-4 text-slate-800"><div><p className="text-xs font-bold uppercase tracking-widest text-sky-600">SkinSense secure access</p><h1 className="mt-1 text-2xl font-black">{mode==='login'?'Sign in':'Create patient account'}</h1><p className="mt-1 text-sm text-slate-500">Doctors receive accounts from the system administrator.</p></div>{mode==='signup'&&<label className="block text-sm font-semibold">Full name<input required value={name} onChange={e=>setName(e.target.value)} className="mt-1 w-full rounded-lg border p-3" autoComplete="name"/></label>}<label className="block text-sm font-semibold">Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} className="mt-1 w-full rounded-lg border p-3" autoComplete="email"/></label><label className="block text-sm font-semibold">Password<input type="password" required minLength={mode==='signup'?10:1} value={password} onChange={e=>setPassword(e.target.value)} className="mt-1 w-full rounded-lg border p-3" autoComplete={mode==='login'?'current-password':'new-password'}/>{mode==='signup'&&<span className="text-xs font-normal text-slate-500">At least 10 characters.</span>}</label>{error&&<p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}<button disabled={busy} className="w-full rounded-lg bg-sky-600 p-3 font-bold text-white disabled:opacity-50">{busy?'Please waitâ€¦':mode==='login'?'Sign in':'Create account'}</button><button type="button" onClick={()=>{setMode(mode==='login'?'signup':'login');setError('')}} className="w-full text-sm font-semibold text-sky-700">{mode==='login'?"New patient? Create an account":"Already have an account? Sign in"}</button></form></main>;
+    }
+
+    function DoctorDashboard({user,onSignOut}) {
+      const [query,setQuery]=useState(''),[patients,setPatients]=useState([]),[selected,setSelected]=useState(null),[records,setRecords]=useState([]),[appointments,setAppointments]=useState([]),[message,setMessage]=useState('');
+      const loadPatients=async(q='')=>{const r=await fetch(`/api/doctor/patients?q=${encodeURIComponent(q)}`);if(r.ok)setPatients(await r.json());};
+      const loadAppointments=async()=>{const r=await fetch('/api/appointments');if(r.ok)setAppointments(await r.json());};
+      useEffect(()=>{loadPatients();loadAppointments();const timer=setInterval(()=>{loadPatients(query);loadAppointments()},15000);return ()=>clearInterval(timer);},[]);
+      const openPatient=async(p)=>{setSelected(p);setRecords([]);setMessage('');const r=await fetch(`/api/doctor/patients/${p.id}/history`);if(r.ok)setRecords((await r.json()).records);else{setSelected(null);setMessage('Patient records are available only for appointments assigned to your account.')}};
+      const saveNote=async(id,note)=>{const r=await fetch(`/api/doctor/assessments/${id}/note`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({note})});setMessage(r.ok?'Doctor note saved.':'Could not save note.');};
+      const decide=async(id,status,a)=>{const r=await fetch(`/api/appointments/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,doctor_response:''})});setMessage(r.ok?`Request ${status}.`:'Could not update appointment request.');loadAppointments();loadPatients(query);if(r.ok&&status==='accepted')openRequestedPatient(a);if(status==='declined'){setSelected(null);setRecords([]);}};
+      const openRequestedPatient=(a)=>openPatient({id:a.patient_user_id,display_name:a.patient_name,email:a.patient_email});
+      return <div className="min-h-screen bg-slate-100 text-slate-900"><header className="sticky top-0 z-20 flex items-center justify-between bg-slate-900 px-5 py-4 text-white"><div><p className="text-xs uppercase tracking-widest text-sky-300">Doctor admin</p><h1 className="text-xl font-black">Doctor portal</h1></div><div className="flex items-center gap-3"><span className="text-sm">{user.display_name}</span><button onClick={onSignOut} className="rounded-lg border border-white/30 px-3 py-2 text-sm">Sign out</button></div></header><main className="mx-auto max-w-7xl space-y-5 p-4"><section className="rounded-xl bg-white p-4 shadow"><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-xl font-black">Appointment requests</h2><p className="text-sm text-slate-500">Only appointment patients and their linked reports are available here.</p></div><button onClick={loadAppointments} className="rounded-lg border px-3 py-2 text-sm">Refresh</button></div>{!appointments.length?<p className="mt-4 rounded-lg bg-slate-50 p-4 text-sm text-slate-500">No appointment requests yet.</p>:<div className="mt-3 grid gap-3 md:grid-cols-2">{appointments.map(a=><article key={a.id} className="rounded-lg border border-slate-200 p-3"><div className="flex justify-between gap-2"><div><h3 className="font-bold">{a.patient_name}</h3><p className="text-xs text-slate-500">{a.patient_email}</p></div><span className="h-fit rounded-full bg-slate-100 px-2 py-1 text-xs font-bold">{a.status}</span></div><p className="mt-2 text-sm"><b>Preferred time:</b> {a.preferred_time}</p>{a.reason&&<p className="mt-1 text-sm"><b>Reason:</b> {a.reason}</p>}{a.predicted_class_display&&<p className="mt-1 text-sm"><b>Linked report:</b> {a.predicted_class_display}{a.model_confidence!=null?` Â· ${(a.model_confidence*100).toFixed(1)}% confidence`:''}</p>}<div className="mt-3 flex flex-wrap gap-2">{a.doctor_user_id===user.id&&['pending','accepted'].includes(a.status)&&<button onClick={()=>openRequestedPatient(a)} className="rounded bg-sky-600 px-3 py-2 text-xs font-bold text-white">Open patient report/history</button>}{a.assessment_id&&<a href={`/api/report/${a.assessment_id}/pdf`} className="rounded border border-slate-300 px-3 py-2 text-xs font-bold">Download report PDF</a>}{a.status==='pending'&&<><button onClick={()=>decide(a.id,'accepted',a)} className="rounded bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Accept</button><button onClick={()=>decide(a.id,'declined',a)} className="rounded bg-rose-600 px-3 py-2 text-xs font-bold text-white">Decline</button></>}</div></article>)}</div>}</section>{message&&<p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}<div className="grid gap-5 lg:grid-cols-[320px_1fr]"><aside className="rounded-xl bg-white p-4 shadow"><label className="text-sm font-bold">Search patients<input value={query} onChange={e=>{setQuery(e.target.value);loadPatients(e.target.value)}} placeholder="Name or email" className="mt-2 w-full rounded-lg border p-2.5"/></label><div className="mt-4 space-y-2">{patients.map(p=><button key={p.id} onClick={()=>openPatient(p)} className={`w-full rounded-lg border p-3 text-left ${selected?.id===p.id?'border-sky-500 bg-sky-50':'border-slate-200'}`}><span className="block font-bold">{p.display_name}</span><span className="block text-xs text-slate-500">{p.email}</span><span className="text-xs text-slate-500">{p.assessment_count} records</span></button>)}{!patients.length&&<p className="text-sm text-slate-500">No booked patients yet.</p>}</div></aside><section className="space-y-3">{!selected?<div className="rounded-xl bg-white p-8 text-slate-500 shadow">Select a patient to review their full history and reports.</div>:<><div className="rounded-xl bg-white p-4 shadow"><h2 className="text-xl font-black">{selected.display_name}</h2><p className="text-sm text-slate-500">{selected.email}</p></div>{records.map(rec=><DoctorRecord key={rec.id} record={rec} onSave={saveNote}/>)}{!records.length&&<p className="rounded-xl bg-white p-5 text-slate-500">No assessment records yet.</p>}</>}</section></div></main></div>;
+    }
+
+    function AdminDashboard({user,onSignOut}) {
+      const [records,setRecords]=useState([]),[doctors,setDoctors]=useState([]),[query,setQuery]=useState(''),[name,setName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[message,setMessage]=useState('');
+      const loadRecords=async(q='')=>{const r=await fetch(`/api/admin/records?q=${encodeURIComponent(q)}`);if(r.ok)setRecords(await r.json())};
+      const loadDoctors=async()=>{const r=await fetch('/api/admin/doctors');if(r.ok)setDoctors(await r.json())};
+      useEffect(()=>{loadRecords();loadDoctors()},[]);
+      const createDoctor=async(e)=>{e.preventDefault();setMessage('');const r=await fetch('/api/admin/doctors',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({display_name:name,email,password})});const d=await r.json();if(!r.ok){setMessage(d.detail||'Could not create doctor.');return}setMessage(`Doctor account created for ${d.email}. Share the password securely.`);setName('');setEmail('');setPassword('');loadDoctors()};
+      return <div className="min-h-screen bg-slate-100 text-slate-900"><header className="flex items-center justify-between bg-slate-950 px-5 py-4 text-white"><div><p className="text-xs font-bold uppercase tracking-widest text-violet-300">Administrator</p><h1 className="text-xl font-black">Admin portal</h1></div><div className="flex items-center gap-3"><span className="text-sm">{user.display_name}</span><button onClick={onSignOut} className="rounded-lg border border-white/30 px-3 py-2 text-sm">Sign out</button></div></header><main className="mx-auto max-w-7xl space-y-5 p-4"><section className="grid gap-4 lg:grid-cols-[1fr_1fr]"><form onSubmit={createDoctor} className="rounded-xl bg-white p-4 shadow space-y-3"><h2 className="text-lg font-black">Create doctor account</h2><p className="text-xs text-slate-500">The doctor can sign in from the Doctor portal option. Share the initial password through a private channel.</p><input required value={name} onChange={e=>setName(e.target.value)} placeholder="Doctor name" className="w-full rounded-lg border p-2.5"/><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Doctor email" className="w-full rounded-lg border p-2.5"/><input required minLength={10} type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Initial password (10+ characters)" className="w-full rounded-lg border p-2.5"/><button className="rounded-lg bg-violet-700 px-4 py-2 font-bold text-white">Create doctor</button>{message&&<p role="status" className="text-sm text-slate-700">{message}</p>}</form><section className="rounded-xl bg-white p-4 shadow"><h2 className="text-lg font-black">Doctor accounts ({doctors.length})</h2><div className="mt-3 space-y-2">{doctors.map(d=><div key={d.id} className="flex justify-between rounded-lg border p-2.5"><div><p className="font-bold">{d.display_name}</p><p className="text-xs text-slate-500">{d.email}</p></div><span className={`text-xs font-bold ${d.is_active?'text-emerald-700':'text-rose-700'}`}>{d.is_active?'Active':'Disabled'}</span></div>)}</div></section></section><section className="rounded-xl bg-white p-4 shadow"><div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-xl font-black">All patient records</h2><p className="text-sm text-slate-500">Search all uploaded assessments and open their full report.</p></div><input value={query} onChange={e=>{setQuery(e.target.value);loadRecords(e.target.value)}} placeholder="Search patient, email, or disease" className="w-full max-w-md rounded-lg border p-2.5"/></div><div className="mt-4 grid gap-3 md:grid-cols-2">{records.map(r=><AdminRecord key={r.id} record={r}/>)}{!records.length&&<p className="text-sm text-slate-500">No records found.</p>}</div></section></main></div>;
+    }
+
+    function AdminRecord({record}) {
+      const [detail,setDetail]=useState(null);
+      const open=async()=>{const r=await fetch(`/api/admin/assessments/${record.id}`);if(r.ok)setDetail(await r.json())};
+      return <article className="rounded-lg border border-slate-200 p-3"><div className="flex gap-3"><img src={record.image_url} alt="Patient assessment image" className="h-24 w-24 rounded object-cover"/><div className="min-w-0 flex-1"><p className="font-black">{record.owner_display_name||record.patient_name}</p><p className="text-xs text-slate-500">{record.owner_email||'Legacy record'} Â· {record.created_at}</p><p className="mt-1 font-bold">{record.predicted_class_display}</p><p className="text-xs text-slate-600">Confidence {(record.model_confidence*100).toFixed(1)}% Â· {record.risk_level} risk</p><div className="mt-2 flex gap-2"><button onClick={open} className="rounded border px-2.5 py-1.5 text-xs font-bold">View full report</button><a href={`/api/report/${record.id}/pdf`} className="rounded bg-sky-600 px-2.5 py-1.5 text-xs font-bold text-white">PDF</a></div></div></div>{detail&&<div className="mt-3 rounded bg-slate-50 p-3 text-sm"><p><b>Care advice:</b> {detail.care_advice}</p>{detail.doctor_note&&<p className="mt-1"><b>Doctor note:</b> {detail.doctor_note}</p>}{detail.lesion_analysis?.lesions?.length>0&&<div className="mt-2 flex flex-wrap gap-2">{detail.lesion_analysis.lesions.map((l,i)=><div key={i} className="w-24"><img src={l.crop_data_url} alt={`Lesion crop ${i+1}`} className="w-full rounded"/><p className="text-xs font-bold">{l.diameter_px} px</p></div>)}</div>}</div>}</article>;
+    }
+
+    function DoctorRecord({record,onSave}) {
+      const [note,setNote]=useState(record.doctor_note||'');
+      return <article className="rounded-xl bg-white p-4 shadow"><div className="grid gap-4 md:grid-cols-[150px_1fr]">{record.image_url&&<img src={record.image_url} alt="Patient uploaded skin image" className="w-full rounded-lg object-cover"/>}<div><div className="flex flex-wrap justify-between gap-2"><div><h3 className="text-lg font-black">{record.predicted_class_display}</h3><p className="text-sm text-slate-500">{record.created_at} Â· Confidence {(record.model_confidence*100).toFixed(1)}%</p></div><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold">{record.risk_level} risk</span></div>{record.lesion_analysis?.lesions?.length>0&&<div className="mt-3 flex flex-wrap gap-2">{record.lesion_analysis.lesions.map((l,i)=><div key={i} className="w-32 rounded border p-1"><img src={l.crop_data_url} alt={`Lesion crop ${i+1}`} className="w-full rounded"/><p className="text-xs font-bold">{l.diameter_px} px</p></div>)}</div>}<label className="mt-4 block text-sm font-bold">Doctor note<textarea value={note} onChange={e=>setNote(e.target.value)} rows="3" className="mt-1 w-full rounded-lg border p-2 font-normal" placeholder="Add a note visible to this patient"/></label><button onClick={()=>onSave(record.id,note)} className="mt-2 rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold text-white">Save note</button></div></div></article>;
+    }
+
+    function PatientAppointmentForm({assessmentId=null,onSent=()=>{}}) {
+      const [doctors,setDoctors]=useState([]),[doctorId,setDoctorId]=useState(''),[preferred,setPreferred]=useState(''),[reason,setReason]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+      useEffect(()=>{fetch('/api/appointments/doctors').then(r=>r.ok?r.json():[]).then(setDoctors).catch(()=>setDoctors([]));},[]);
+      const submit=async(e)=>{e.preventDefault();setBusy(true);setMessage('');try{const body={preferred_time:preferred,reason,doctor_user_id:doctorId||null,assessment_id:assessmentId||null};const r=await fetch('/api/appointments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Request failed');setMessage('Appointment request sent. It is pending until a doctor responds.');setPreferred('');setReason('');onSent();}catch(e){setMessage(e.message)}finally{setBusy(false)}};
+      return <form onSubmit={submit} className="rounded-xl border border-sky-200 bg-sky-50 p-4 text-slate-800 space-y-3"><div><h3 className="font-black">Request an appointment</h3><p className="text-xs text-slate-600">This sends a request to the doctor portal. Your appointment is not confirmed until a doctor accepts it.</p></div><div className="grid gap-3 sm:grid-cols-2"><label className="text-xs font-bold">Doctor<select value={doctorId} onChange={e=>setDoctorId(e.target.value)} className="mt-1 w-full rounded-lg border bg-white p-2.5"><option value="">Any available doctor</option>{doctors.map(d=><option key={d.id} value={d.id}>{d.display_name}</option>)}</select></label><label className="text-xs font-bold">Preferred date and time<input type="datetime-local" required value={preferred} onChange={e=>setPreferred(e.target.value)} className="mt-1 w-full rounded-lg border bg-white p-2.5"/></label></div><label className="block text-xs font-bold">Reason for visit<textarea value={reason} onChange={e=>setReason(e.target.value)} rows="2" maxLength="2000" className="mt-1 w-full rounded-lg border bg-white p-2.5 font-normal" placeholder="Optional details for the doctor"/></label><div className="flex items-center gap-3"><button disabled={busy} className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{busy?'Sendingâ€¦':'Send appointment request'}</button>{message&&<span role="status" className="text-xs font-semibold text-slate-700">{message}</span>}</div></form>;
+    }
+
+    function PatientAppointments() {
+      const [items,setItems]=useState([]),[loading,setLoading]=useState(true);
+      const load=()=>{setLoading(true);fetch('/api/appointments').then(r=>r.ok?r.json():[]).then(setItems).catch(()=>setItems([])).finally(()=>setLoading(false));};
+      useEffect(()=>{load()},[]);
+      const cancel=async(id)=>{const r=await fetch(`/api/appointments/${id}`,{method:'DELETE'});if(r.ok)load()};
+      return <div className="mx-auto max-w-4xl space-y-4"><div><p className="text-sm text-slate-300">Care coordination</p><h2 className="text-3xl font-black text-white">Appointments</h2></div><PatientAppointmentForm onSent={load}/><section className="rounded-xl bg-white p-4 text-slate-900"><div className="flex justify-between"><h3 className="font-black">Your requests</h3><button onClick={load} className="rounded border px-3 py-1 text-xs">Refresh</button></div>{loading?<p className="mt-3 text-sm text-slate-500">Loadingâ€¦</p>:!items.length?<p className="mt-3 text-sm text-slate-500">No appointment requests yet.</p>:<div className="mt-3 space-y-3">{items.map(a=><article key={a.id} className="rounded-lg border p-3"><div className="flex flex-wrap justify-between gap-2"><div><p className="font-bold">{a.doctor_name||'Any available doctor'}</p><p className="text-sm text-slate-600">Preferred: {a.preferred_time}</p>{a.reason&&<p className="mt-1 text-sm">{a.reason}</p>}{a.predicted_class_display&&<p className="mt-1 text-xs text-slate-500">Linked report: {a.predicted_class_display}</p>}{a.doctor_response&&<p className="mt-2 rounded bg-emerald-50 p-2 text-sm">Doctor response: {a.doctor_response}</p>}</div><span className="h-fit rounded-full bg-slate-100 px-3 py-1 text-xs font-bold">{a.status}</span></div>{a.status==='pending'&&<button onClick={()=>cancel(a.id)} className="mt-2 text-xs font-semibold text-rose-600">Cancel request</button>}</article>)}</div>}</section></div>;
+    }
+
+    function HomeOverview({onScan,onHistory,onAppointments}) {
+      const [records,setRecords]=useState([]),[loaded,setLoaded]=useState(false);
+      useEffect(()=>{fetch('/api/history').then(r=>r.ok?r.json():[]).then(setRecords).catch(()=>setRecords([])).finally(()=>setLoaded(true))},[]);
+      const latest=records.slice(0,3);
+      return <div className="home-overview space-y-6 pb-8"><div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-semibold text-slate-500">Your skin health workspace</p><h2 className="text-3xl font-black text-slate-900">Welcome back</h2></div><button onClick={onHistory} className="text-sm font-bold text-teal-800">View history</button></div><section className="skin-hero rounded-2xl p-7 sm:p-10"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.18em] text-teal-100">Skin check</p><h3 className="mt-3 text-3xl font-black leading-tight text-white sm:text-4xl">A clearer view of your skin starts here.</h3><p className="mt-3 max-w-xl text-sm leading-6 text-teal-50">Upload a clear photo for an educational visual assessment and careful next steps.</p><button onClick={onScan} className="primary-scan mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-teal-900 shadow-sm"><Icon name="scan" className="h-5 w-5"/>Start scan</button></div></section><div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]"><section className="surface-card rounded-2xl p-5"><div className="flex items-center justify-between"><div><h3 className="text-lg font-extrabold text-slate-900">Recent scans</h3><p className="text-sm text-slate-500">Your latest assessment records</p></div><button onClick={onHistory} className="text-sm font-bold text-teal-800">All history</button></div>{!loaded?<p className="mt-5 text-sm text-slate-500">Loading your scansâ€¦</p>:!records.length?<div className="empty-state mt-5 rounded-xl p-5"><div className="empty-icon"><Icon name="history" className="h-5 w-5"/></div><h4 className="mt-3 font-bold text-slate-800">No scans yet</h4><p className="mt-1 text-sm text-slate-500">Your assessment history will appear here after your first scan.</p></div>:<div className="mt-4 divide-y divide-slate-100">{latest.map(r=><button onClick={onHistory} key={r.id} className="recent-record flex w-full items-center gap-3 py-3 text-left"><img src={r.image_url} alt="Recent skin assessment" className="h-12 w-12 rounded-lg object-cover"/><span className="min-w-0 flex-1"><b className="block truncate text-sm text-slate-900">{r.predicted_class_display}</b><small className="text-slate-500">{r.created_at}</small></span><b className="text-xs text-teal-800">{(r.model_confidence*100).toFixed(1)}%</b></button>)}</div>}</section><section className="surface-card rounded-2xl p-5"><div className="empty-icon"><Icon name="appointments" className="h-5 w-5"/></div><h3 className="mt-3 text-lg font-extrabold text-slate-900">Appointments</h3><p className="mt-1 text-sm leading-6 text-slate-500">Request a visit with a doctor and follow its status here.</p><button onClick={onAppointments} className="secondary-action mt-4 rounded-lg border px-4 py-2.5 text-sm font-bold text-teal-800">View appointment requests</button><div className="mt-6 border-t pt-4"><p className="text-sm font-bold text-slate-800">Educational assessment</p><p className="mt-1 text-xs leading-5 text-slate-500">SkinSense does not diagnose or replace a clinician.</p></div></section></div></div>;
+    }
+
+    function PatientApp({currentUser,onSignOut}) {
+      const [activeTab, setActiveTab] = useState('home');
+      const [imageFile, setImageFile] = useState(null);
+      const [previewUrl, setPreviewUrl] = useState(null);
+      const [formData, setFormData] = useState({
+        patient_name: currentUser.display_name,
+        age_group: '',
+        gender: '',
+        symptoms: [],
+        body_area: '',
+        duration: '',
+        recent_change: '',
+        image_type: 'phone',
+        emergency_symptoms: []
+      });
+      const [assessment, setAssessment] = useState(null);
+      const [isLoading, setIsLoading] = useState(false);
+      const [error, setError] = useState(null);
+      const [disclaimerOpen, setDisclaimerOpen] = useState(false);
+
+      const fileInputRef = useRef(null);
+
+      const handleImageSelected = (file) => {
+        setImageFile(file);
+        const url = URL.createObjectURL(file);
+        setPreviewUrl(url);
+        setError(null);
+      };
+
+      const handleClearImage = () => {
+        setImageFile(null);
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        setPreviewUrl(null);
+      };
+
+      const handleSymptomToggle = (id) => {
+        const current = formData.symptoms || [];
+        let updated;
+        if (id === 'none') {
+          updated = current.includes('none') ? [] : ['none'];
+        } else {
+          updated = current.filter(x => x !== 'none');
+          if (updated.includes(id)) {
+            updated = updated.filter(x => x !== id);
+          } else {
+            updated.push(id);
+          }
+        }
+        setFormData({ ...formData, symptoms: updated });
+      };
+
+      const handleEmergencyToggle = (id) => {
+        const current = formData.emergency_symptoms || [];
+        const updated = current.includes(id)
+          ? current.filter(x => x !== id)
+          : [...current, id];
+        setFormData({ ...formData, emergency_symptoms: updated });
+      };
+
+      const handleSubmitAssessment = async (e) => {
+        e.preventDefault();
+        if (!imageFile) {
+          setError("Please select or drop a skin image photograph.");
+          return;
+        }
+        if (!formData.patient_name.trim()) {
+          setError("Patient name is required for local report generation.");
+          return;
+        }
+
+        setIsLoading(true);
+        setError(null);
+
+        const bodyFormData = new FormData();
+        bodyFormData.append("image", imageFile);
+        bodyFormData.append("patient_name", formData.patient_name.trim());
+        bodyFormData.append("image_type", formData.image_type);
+        if (formData.age_group) bodyFormData.append("age_group", formData.age_group);
+        if (formData.gender) bodyFormData.append("gender", formData.gender);
+        if (formData.symptoms) bodyFormData.append("symptoms", JSON.stringify(formData.symptoms));
+        if (formData.body_area) bodyFormData.append("body_area", formData.body_area);
+        if (formData.duration) bodyFormData.append("duration", formData.duration);
+        if (formData.recent_change) bodyFormData.append("recent_change", formData.recent_change);
+        if (formData.emergency_symptoms) bodyFormData.append("emergency_symptoms", JSON.stringify(formData.emergency_symptoms));
+
+        try {
+          const resp = await fetch("/api/assess", {
+            method: "POST",
+            body: bodyFormData
+          });
+
+          if (resp.ok) {
+            const result = await resp.json();
+            setAssessment(result);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            const errData = await resp.json().catch(() => ({ detail: "Assessment failed." }));
+            setError(errData.detail || "Error evaluating assessment.");
+          }
+        } catch (err) {
+          setError("Network or server connection error. Make sure FastAPI server is running.");
+        } finally {
+          setIsLoading(false);
+        }
+      };
+
+      const handleReset = () => {
+        setAssessment(null);
+        handleClearImage();
+        setFormData({
+          patient_name: currentUser.display_name,
+          age_group: '',
+          gender: '',
+          symptoms: [],
+          body_area: '',
+          duration: '',
+          recent_change: '',
+          image_type: 'phone',
+          emergency_symptoms: []
+        });
+        setError(null);
+      };
+
+      const handleDownloadPdf = () => {
+        if (!assessment?.id) return;
+        window.open(`/api/report/${assessment.id}/pdf`, '_blank');
+      };
+
+      return (
+        <div className="patient-shell min-h-screen font-sans">
+          <aside className="patient-sidebar" aria-label="Main navigation">
+            <div className="sidebar-brand"><span className="brand-mark">S</span><div><b>SkinSense</b><small>Skin health companion</small></div></div>
+            <p className="sidebar-label">Workspace</p>
+            {[["home","Home","home"],["scan","Scan","scan"],["history","History","history"],["assess","Assistant","assistant"],["places","Profile","pin"],["appointments","Appointments","appointments"]].map(([tab,label,icon])=><button key={tab} onClick={()=>setActiveTab(tab)} className={`sidebar-link ${activeTab===tab?'active':''}`}><Icon name={icon} className="w-5 h-5"/><span>{label}</span></button>)}
+            <div className="sidebar-account"><span className="account-dot"></span><div><b>{currentUser.display_name}</b><small>Patient account</small></div><button onClick={onSignOut} aria-label="Sign out" title="Sign out">â†—</button></div>
+          </aside>
+          {/* Header */}
+          <header className="glass sticky top-0 z-40">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <button className="text-slate-200 text-xl" aria-label="Open menu">â˜°</button>
+                <div className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-white shadow-md font-black text-xl">
+                  S
+                </div>
+                <div>
+                  <h1 className="text-base sm:text-lg font-black text-slate-900 leading-tight">
+                    SkinSense
+                  </h1>
+                  <p className="text-[11px] text-slate-500 font-medium">
+                    Personal Skin Health Companion
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="hidden sm:block text-xs font-semibold text-white">{currentUser.display_name}</span>
+                <button onClick={onSignOut} className="rounded-lg border border-white/20 px-3 py-2 text-xs font-bold text-white">Sign out</button>
+                <button
+                  onClick={() => setDisclaimerOpen(true)}
+                    className="glass text-xs text-white font-bold px-3 py-1.5 rounded-lg border border-white/20 transition flex items-center gap-1"
+                >
+                  <svg className="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Safety Notice</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {/* Main Content */}
+          <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
+            {activeTab === 'home' && <HomeOverview onScan={()=>setActiveTab('scan')} onHistory={()=>setActiveTab('history')} onAppointments={()=>setActiveTab('appointments')}/>}
+            {activeTab === 'scan' && !assessment && (
+              <section className="skin-hero mb-6 rounded-2xl p-6 sm:p-10 text-white overflow-hidden relative">
+                <div className="relative z-10 sm:max-w-[68%]">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Your skin, understood</p>
+                  <h2 className="mt-3 text-3xl sm:text-5xl font-black tracking-tight leading-[1.05]">A calmer way to care for your skin.</h2>
+                  <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-slate-200">SkinSense turns a clear photograph and a few simple details into an educational visual assessment with thoughtful next steps.</p>
+                  <div className="mt-7 flex flex-wrap gap-2 text-[11px] font-bold">
+                    <span className="rounded-full bg-white/10 border border-white/15 px-3 py-1.5">Private history</span>
+                    <span className="rounded-full bg-white/10 border border-white/15 px-3 py-1.5">Safety-first guidance</span>
+                    <span className="rounded-full bg-white/10 border border-white/15 px-3 py-1.5">Find specialist care</span>
+                  </div>
+                </div>
+                <div className="absolute -right-8 -bottom-20 hidden sm:block w-72 h-72 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm">
+                  <div className="absolute inset-10 rounded-full border border-white/20 flex items-center justify-center"><svg className="w-20 h-20 text-cyan-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z"/></svg></div>
+                </div>
+              </section>
+            )}
+            {error && (
+              <div className="bg-rose-50 border border-rose-300 rounded-xl p-4 mb-6 text-xs text-rose-800 font-semibold flex items-center gap-2">
+                <span>âš ï¸ {error}</span>
+              </div>
+            )}
+
+            {/* TAB 1: Assessment Flow */}
+            {activeTab === 'scan' && (
+              <>
+                {assessment ? (
+                  <ResultsView
+                    assessment={assessment}
+                    onReset={handleReset}
+                    onFindSpecialists={() => setActiveTab('places')}
+                    onDownloadPdf={handleDownloadPdf}
+                  />
+                ) : (
+                  <div className="space-y-6">
+                    {/* Image Upload Component */}
+                    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                      <h3 className="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                        Step 1: Upload Skin Photograph
+                      </h3>
+                      <p className="text-xs text-slate-500 mb-4">
+                        Capture a clear, well-focused, well-lit close-up of the affected skin area (JPEG, PNG, WebP up to 10MB).
+                      </p>
+
+                      {!previewUrl ? (
+                        <div
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            const file = e.dataTransfer.files?.[0];
+                            if (file && file.type.startsWith('image/')) handleImageSelected(file);
+                          }}
+                          onClick={() => fileInputRef.current?.click()}
+                          className="border-2 border-dashed border-slate-300 hover:border-sky-500 hover:bg-sky-50/50 rounded-xl p-8 text-center cursor-pointer transition flex flex-col items-center justify-center gap-3"
+                        >
+                          <div className="p-4 bg-sky-50 text-sky-600 rounded-full font-black text-2xl">
+                            ðŸ“·
+                          </div>
+                          <div>
+                            <p className="text-sm font-semibold text-slate-700">Click or Drag & Drop skin photo here</p>
+                            <p className="text-xs text-slate-400 mt-1">JPEG, PNG, WebP supported (Max 10MB)</p>
+                          </div>
+                          <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) handleImageSelected(file);
+                            }}
+                          />
+                        </div>
+                      ) : (
+                        <div className="flex flex-col sm:flex-row items-center gap-6 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                          <div className="w-48 h-48 rounded-lg overflow-hidden border border-slate-300 shadow-inner bg-slate-900 flex-shrink-0">
+                            <img
+                              src={previewUrl}
+                              alt="Uploaded skin lesion preview"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="flex-1 space-y-2 text-left">
+                            <div className="text-xs text-emerald-600 font-bold flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                              Photograph Ready for Analysis
+                            </div>
+                            <p className="text-sm font-semibold text-slate-800 break-all">{imageFile?.name}</p>
+                            <p className="text-xs text-slate-500">
+                              Size: {imageFile ? (imageFile.size / 1024).toFixed(1) : 0} KB  |  Type: {imageFile?.type || 'Image'}
+                            </p>
+                            <div className="pt-2">
+                              <button
+                                type="button"
+                                onClick={handleClearImage}
+                                className="px-3 py-1.5 bg-white border border-rose-300 text-rose-600 hover:bg-rose-50 text-xs font-semibold rounded-lg transition"
+                              >
+                                Change Photograph
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Intake Form Component */}
+                    {previewUrl && (
+                      <form onSubmit={handleSubmitAssessment} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                        <div>
+                          <label className="block text-xs font-bold text-slate-700 mb-1">Photo type</label>
+                          <select value={formData.image_type} onChange={e=>setFormData({...formData,image_type:e.target.value})} className="w-full sm:w-80 text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white">
+                            <option value="phone">Regular phone photo</option>
+                            <option value="dermoscopy">Dermoscopy image</option>
+                          </select>
+                          <p className="mt-1 text-xs text-slate-500">Dermoscopy mode uses a model trained on dermoscopy images. Phone photos use a manual outline so the app does not invent an automatic boundary.</p>
+                        </div>
+                        <div className="border-b border-slate-100 pb-3">
+                          <h3 className="text-base font-bold text-slate-900">
+                            Step 2: Clinical Intake Context
+                          </h3>
+                          <p className="text-xs text-slate-500 mt-1">
+                            Provide brief context directly below your photo. Patient name is stored locally and never sent to external AI servers.
+                          </p>
+                        </div>
+
+                        {/* Name & Age */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                              Patient Name <span className="text-rose-500">*</span>
+                              <span className="text-[10px] font-normal text-slate-400 ml-1">(Saved locally only)</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              readOnly
+                              value={formData.patient_name}
+                              onChange={(e) => setFormData({ ...formData, patient_name: e.target.value })}
+                              className="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                              Age Group <span className="text-[10px] font-normal text-slate-400">(Optional)</span>
+                            </label>
+                            <select
+                              value={formData.age_group}
+                              onChange={(e) => setFormData({ ...formData, age_group: e.target.value })}
+                              className="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 bg-white"
+                            >
+                              <option value="">Select age group...</option>
+                              <option value="under_18">Under 18</option>
+                              <option value="18_29">18 â€“ 29</option>
+                              <option value="30_44">30 â€“ 44</option>
+                              <option value="45_59">45 â€“ 59</option>
+                              <option value="60_plus">60+</option>
+                              <option value="prefer_not_to_say">Prefer not to say</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        {/* Gender & Body Area */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                              Gender <span className="text-[10px] font-normal text-slate-400">(Optional)</span>
+                            </label>
+                            <select
+                              value={formData.gender}
+                              onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
+                              className="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 bg-white"
+                            >
+                              <option value="">Select gender...</option>
+                              <option value="male">Male</option>
+                              <option value="female">Female</option>
+                              <option value="other">Other</option>
+                              <option value="prefer_not_to_say">Prefer not to say</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                              Affected Body Area <span className="text-[10px] font-normal text-slate-400">(Optional)</span>
+                            </label>
+                            <select
+                              value={formData.body_area}
+                              onChange={(e) => setFormData({ ...formData, body_area: e.target.value })}
+                              className="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 bg-white"
+                            >
+                              <option value="">Select location on body...</option>
+                              {BODY_AREAS.map(area => (
+                                <option key={area} value={area}>{area}</option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+
+                        {/* Duration & Recent Change */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                              Duration of Lesion <span className="text-[10px] font-normal text-slate-400">(Optional)</span>
+                            </label>
+                            <select
+                              value={formData.duration}
+                              onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                              className="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 bg-white"
+                            >
+                              <option value="">How long has this spot been present?</option>
+                              <option value="days">Days</option>
+                              <option value="weeks">Weeks</option>
+                              <option value="months">Months</option>
+                              <option value="years">Years</option>
+                              <option value="not_sure">Not sure</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                              Recent Change or Spread <span className="text-[10px] font-normal text-slate-400">(Optional)</span>
+                            </label>
+                            <select
+                              value={formData.recent_change}
+                              onChange={(e) => setFormData({ ...formData, recent_change: e.target.value })}
+                              className="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 bg-white"
+                            >
+                              <option value="">Has it grown, spread, or altered recently?</option>
+                              <option value="yes">Yes, spreading or changing</option>
+                              <option value="no">No, stable</option>
+                              <option value="not_sure">Not sure</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        {/* Symptoms Multi-Select */}
+                        <div>
+                          <label className="block text-xs font-bold text-slate-700 mb-2">
+                            Reported Symptoms <span className="text-[10px] font-normal text-slate-400">(Select all that apply)</span>
+                          </label>
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            {SYMPTOM_OPTIONS.map(s => {
+                              const isChecked = (formData.symptoms || []).includes(s.id);
+                              return (
+                                <button
+                                  key={s.id}
+                                  type="button"
+                                  onClick={() => handleSymptomToggle(s.id)}
+                                  className={`text-xs font-medium px-3 py-2 rounded-xl border text-left transition flex items-center justify-between ${
+                                    isChecked
+                                      ? 'bg-sky-50 border-sky-400 text-sky-800 font-semibold'
+                                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                                  }`}
+                                >
+                                  <span>{s.label}</span>
+                                  {isChecked && <span className="text-sky-600 font-bold">âœ“</span>}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        {/* Emergency Red-Flag Warning Checks */}
+                        <div className="bg-red-50/70 border border-red-200 rounded-xl p-4">
+                          <label className="block text-xs font-bold text-red-900 mb-1">
+                            âš ï¸ Emergency Warning Checks
+                            <span className="text-[10px] font-normal text-red-700 ml-1">(Check if experiencing any right now)</span>
+                          </label>
+                          <div className="space-y-1.5 mt-2">
+                            {EMERGENCY_RED_FLAGS.map(rf => {
+                              const isChecked = (formData.emergency_symptoms || []).includes(rf.id);
+                              return (
+                                <label
+                                  key={rf.id}
+                                  className="flex items-center gap-2.5 text-xs text-red-950 cursor-pointer select-none py-0.5"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={isChecked}
+                                    onChange={() => handleEmergencyToggle(rf.id)}
+                                    className="rounded border-red-300 text-red-600 focus:ring-red-500 h-4 w-4"
+                                  />
+                                  <span className={isChecked ? 'font-bold' : ''}>{rf.label}</span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        {/* Submit Button */}
+                        <div className="pt-2">
+                          <button
+                            type="submit"
+                            disabled={isLoading || !formData.patient_name}
+                            className={`w-full py-3.5 rounded-xl font-bold text-sm tracking-wide shadow-md transition flex items-center justify-center gap-2 ${
+                              isLoading || !formData.patient_name
+                                ? 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
+                                : 'bg-sky-600 hover:bg-sky-700 text-white hover:shadow-lg focus:ring-4 focus:ring-sky-200'
+                            }`}
+                          >
+                            {isLoading ? (
+                              <span>Analyzing Image & Clinical Context...</span>
+                            ) : (
+                              <span>Generate Educational Assessment</span>
+                            )}
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+
+            {activeTab === 'assess' && (
+              <div className="space-y-4"><div><p className="text-sm text-slate-300">SkinSense assistant</p><h2 className="text-3xl font-black text-white">Ask a skin health question</h2></div><ChatAssistant predictedClass="general skin health" confidenceLabel="Uncertain" riskLevel="Medium" intakeSummary="No assessment selected" /></div>
+            )}
+
+            {/* TAB 2: History */}
+            {activeTab === 'history' && (
+              <HistoryPanel onSelectRecord={(rec) => {
+                setAssessment(rec);
+                setActiveTab('assess');
+              }} />
+            )}
+
+            {activeTab === 'appointments' && <PatientAppointments />}
+
+            {/* TAB 3: Places Finder */}
+            {activeTab === 'places' && (
+              <PlacesFinder />
+            )}
+          </main>
+
+          <nav className="mobile-bottom-nav fixed z-40 flex items-center justify-around">
+            {[['home','Home'],['scan','Scan'],['history','History'],['assess','Assistant'],['places','Profile']].map(([tab, label]) => (
+              <button key={label} onClick={() => setActiveTab(tab)} className={`mobile-nav-item ${tab === activeTab ? 'active' : ''}`}>
+                <Icon name={tab==='home'?'home':tab==='history'?'history':tab==='scan'?'scan':tab==='assess'?'assistant':tab==='appointments'?'appointments':'pin'} className="w-5 h-5"/><span>{label}</span>
+              </button>
+            ))}
+          </nav>
+
+          {/* Safety Disclaimer Modal */}
+          <DisclaimerModal
+            isOpen={disclaimerOpen}
+            onClose={() => setDisclaimerOpen(false)}
+          />
+        </div>
+      );
+    }
+
+    function ManualLesionOutline({ imageUrl }) {
+      const imageRef = useRef(null);
+      const [points, setPoints] = useState([]);
+      const [measurements, setMeasurements] = useState([]);
+      const addPoint = (event) => {
+        const img=imageRef.current; if(!img) return; const r=img.getBoundingClientRect();
+        setPoints([...points,{x:(event.clientX-r.left)*img.naturalWidth/r.width,y:(event.clientY-r.top)*img.naturalHeight/r.height}]);
+      };
+      const finish = () => {
+        if(points.length<3) return; const img=imageRef.current;
+        const xs=points.map(p=>p.x),ys=points.map(p=>p.y),pad=Math.max(5,Math.round(Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*.1));
+        const x0=Math.max(0,Math.floor(Math.min(...xs)-pad)),y0=Math.max(0,Math.floor(Math.min(...ys)-pad)),x1=Math.min(img.naturalWidth,Math.ceil(Math.max(...xs)+pad)),y1=Math.min(img.naturalHeight,Math.ceil(Math.max(...ys)+pad));
+        let best={d2:-1,a:points[0],b:points[1]}; points.forEach(a=>points.forEach(b=>{const d2=(a.x-b.x)**2+(a.y-b.y)**2;if(d2>best.d2)best={d2,a,b};}));
+        const canvas=document.createElement('canvas');canvas.width=x1-x0;canvas.height=y1-y0;const ctx=canvas.getContext('2d');ctx.drawImage(img,x0,y0,canvas.width,canvas.height,0,0,canvas.width,canvas.height);
+        ctx.strokeStyle='#00df72';ctx.lineWidth=Math.max(2,img.naturalWidth/700);ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x-x0,p.y-y0):ctx.moveTo(p.x-x0,p.y-y0));ctx.closePath();ctx.stroke();
+        ctx.strokeStyle='#ff493d';ctx.beginPath();ctx.moveTo(best.a.x-x0,best.a.y-y0);ctx.lineTo(best.b.x-x0,best.b.y-y0);ctx.stroke();
+        setMeasurements([...measurements,{src:canvas.toDataURL('image/jpeg',.9),diameter:Math.sqrt(best.d2)}]);setPoints([]);
+      };
+      const iw=imageRef.current?.naturalWidth||1,ih=imageRef.current?.naturalHeight||1;
+      return <section className="rounded-xl border border-sky-200 bg-sky-50 p-4 space-y-3">
+        <h4 className="font-bold text-slate-900">Mark the lesion boundary</h4>
+        <p className="text-xs text-slate-700">Click around the visible edge in order. Add at least 3 points, then save. Repeat for each lesion. The crop and longest diameter come from your traced boundary.</p>
+        <div className="relative inline-block max-w-full cursor-crosshair" onClick={addPoint}>
+          <img ref={imageRef} src={imageUrl} alt="Original photo for manual lesion outline" className="block max-w-full max-h-[520px] rounded-lg" />
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox={`0 0 ${iw} ${ih}`} preserveAspectRatio="none">
+            {points.length>0&&<><polyline points={points.map(p=>`${p.x},${p.y}`).join(' ')} fill="none" stroke="#00df72" strokeWidth={Math.max(2,iw/350)}/>{points.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={Math.max(3,iw/180)} fill="#00df72"/>)}</>}
+          </svg>
+        </div>
+        <div className="flex gap-2"><button type="button" onClick={finish} disabled={points.length<3} className="rounded-lg bg-sky-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-40">Save lesion outline</button><button type="button" onClick={()=>setPoints([])} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">Clear points</button></div>
+        {measurements.map((m,i)=><div key={i} className="max-w-sm rounded-lg bg-white p-2 border"><img src={m.src} className="w-full rounded" alt={`Outlined lesion ${i+1} with diameter line`}/><p className="mt-1 text-sm font-bold text-slate-800">Lesion {i+1}: {m.diameter.toFixed(1)} px (maximum Feret diameter)</p><p className="text-xs text-slate-600">Real size cannot be determined without a calibrated known-size reference beside the lesion.</p></div>)}
+      </section>;
+    }
+
+    function ResultsView({ assessment, onReset, onFindSpecialists, onDownloadPdf }) {
+      const {
+        id,
+        patient_name,
+        predicted_class_display,
+        model_confidence,
+        confidence_label,
+        risk_level,
+        is_abstained,
+        abstention_reason,
+        emergency_triggered,
+        emergency_messages,
+        care_advice,
+        disclaimer,
+        image_url
+      } = assessment;
+
+      const riskBadgeStyles = {
+        High: "bg-red-100 text-red-800 border-red-300",
+        Medium: "bg-amber-100 text-amber-800 border-amber-300",
+        Low: "bg-emerald-100 text-emerald-800 border-emerald-300"
+      };
+
+      const riskBarColors = {
+        High: "bg-red-500",
+        Medium: "bg-amber-500",
+        Low: "bg-emerald-500"
+      };
+
+      return (
+        <div className="space-y-6">
+          {emergency_triggered && (
+            <div className="bg-red-50 border-2 border-red-500 rounded-xl p-5 mb-6 shadow-md animate-pulse-subtle">
+              <h3 className="text-lg font-bold text-red-900 tracking-wide">
+                CRITICAL MEDICAL ALERT: IMMEDIATE ATTENTION RECOMMENDED
+              </h3>
+              <p className="text-sm text-red-800 mt-1 font-medium">
+                You reported high-priority warning symptoms that require immediate clinical evaluation:
+              </p>
+              <ul className="list-disc list-inside mt-2 text-sm text-red-900 font-semibold space-y-1">
+                {emergency_messages.map((msg, idx) => (
+                  <li key={idx}>{msg}</li>
+                ))}
+              </ul>
+              <div className="mt-3 bg-red-100 rounded-lg p-3 text-sm text-red-900 font-bold border border-red-300">
+                ACTION: Call emergency services (e.g. 911 / 1122) or report directly to the nearest hospital emergency room. Do not wait for an outpatient appointment.
+              </div>
+            </div>
+          )}
+
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
+              <div>
+                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Assessment Result</span>
+                <h2 className="text-xl font-bold text-slate-900 mt-0.5">Educational Pattern Evaluation</h2>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className={`px-3 py-1 rounded-full text-xs font-bold border uppercase tracking-wider ${riskBadgeStyles[risk_level] || 'bg-slate-100 text-slate-800'}`}>
+                  {risk_level} Risk Category
+                </span>
+                <button
+                  onClick={onReset}
+                  className="text-xs text-slate-500 hover:text-slate-800 font-semibold px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 transition"
+                >
+                  New Scan
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-6 items-center">
+              <div className="flex flex-col items-center">
+                <div className="w-44 h-44 rounded-xl overflow-hidden border border-slate-200 shadow-inner bg-slate-900">
+                  <img
+                    src={image_url}
+                    alt="Analyzed skin lesion"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="text-[11px] text-slate-400 mt-1.5 font-medium">Recorded for {patient_name}</p>
+              </div>
+
+              <div className="md:col-span-2 space-y-4">
+                <div>
+                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Predicted Visual Pattern</p>
+                  <h3 className="text-2xl font-black text-slate-900 mt-0.5">
+                    {predicted_class_display}
+                  </h3>
+                </div>
+
+                <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-100 space-y-2">
+                  <div className="flex justify-between items-center text-xs">
+                    <span className="font-bold text-slate-700">Model Confidence:</span>
+                    <span className="font-extrabold text-slate-900">{(model_confidence * 100).toFixed(1)}% ({confidence_label})</span>
+                  </div>
+                  <div className="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div
+                      className={`h-2.5 rounded-full ${riskBarColors[risk_level] || 'bg-sky-500'}`}
+                      style={{ width: `${Math.min(100, Math.max(10, model_confidence * 100))}%` }}
+                    ></div>
+                  </div>
+                  <p className="text-[11px] text-slate-500 italic">
+                    * Note: Model confidence represents mathematical pattern matching on training data, NOT a guarantee of medical certainty.
+                  </p>
+                </div>
+
+                {assessment.lesion_analysis?.status === 'manual_required' ? (
+                  <ManualLesionOutline imageUrl={image_url} />
+                ) : assessment.lesion_analysis?.lesions?.length > 0 ? (
+                  <div className="rounded-xl border border-sky-200 bg-sky-50 p-4 space-y-3">
+                    <h4 className="text-sm font-bold text-slate-900">Lesion outline and maximum diameter</h4>
+                    {assessment.lesion_analysis.marked_image_data_url && <div className="rounded-lg border border-sky-100 bg-white p-2"><p className="mb-2 text-xs font-bold text-slate-800">Original photo with detected spots marked (numbers match the crops below)</p><img src={assessment.lesion_analysis.marked_image_data_url} alt="Original photo with detected lesion outlines, diameter lines, and matching numbers" className="mx-auto max-h-[520px] max-w-full rounded object-contain" /></div>}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {assessment.lesion_analysis.lesions.map((lesion, index) => (
+                        <div key={index} className="rounded-lg bg-white p-2 border border-sky-100">
+                          <img src={lesion.crop_data_url} alt={`Detected lesion ${index + 1} with outline and diameter`} className="w-full max-h-64 object-contain rounded" />
+                          <p className="mt-2 text-base font-black text-slate-950">Lesion {index + 1} maximum diameter: {lesion.diameter_px} px</p>
+                          <p className="text-xs font-medium text-slate-700">Pixel diameter only. Real size cannot be determined without a calibrated reference.</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-xs text-slate-600">{assessment.lesion_analysis.message}</p>
+                    {(assessment.lesion_analysis.method === 'unet_out_of_domain' || assessment.lesion_analysis.method === 'acne_spot_candidate') && <div className="pt-2"><ManualLesionOutline imageUrl={image_url} /></div>}
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{assessment.lesion_analysis?.message || 'No reliable lesion boundary detected. Retake a clear, evenly lit close-up with the area in focus.'}</div>
+                )}
+
+                {is_abstained && (
+                  <div className="bg-amber-50 border border-amber-300 rounded-xl p-3.5 text-xs text-amber-900">
+                    <span className="font-bold">âš ï¸ Model Abstained from Definitive Classification: </span>
+                    {abstention_reason}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className={`rounded-xl p-4 border ${
+              risk_level === 'High'
+                ? 'bg-red-50/60 border-red-200'
+                : (risk_level === 'Medium' ? 'bg-amber-50/60 border-amber-200' : 'bg-emerald-50/60 border-emerald-200')
+            }`}>
+              <h4 className="text-xs font-bold uppercase tracking-wider mb-1 text-slate-800">
+                Recommended Action & Next Steps
+              </h4>
+              <p className="text-sm text-slate-700 leading-relaxed font-medium">
+                {care_advice}
+              </p>
+            </div>
+
+            <PatientAppointmentForm assessmentId={id} />
+
+            <div className="flex flex-col sm:flex-row gap-3 pt-6 mt-6 border-t border-slate-100">
+              <button
+                onClick={onDownloadPdf}
+                className="flex-1 py-3 px-4 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm rounded-xl shadow transition flex items-center justify-center gap-2"
+              >
+                <span>ðŸ“„ Download Care Advice Report (PDF)</span>
+              </button>
+
+              <button
+                onClick={onFindSpecialists}
+                className="flex-1 py-3 px-4 bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm rounded-xl shadow transition flex items-center justify-center gap-2"
+              >
+                <span>ðŸ“ Find Nearby Dermatologists</span>
+              </button>
+            </div>
+
+            <div className="mt-5 pt-3 border-t border-slate-100 text-[11px] text-slate-400 italic text-center">
+              {disclaimer}
+            </div>
+          </div>
+
+          <ChatAssistant
+            assessmentId={id}
+            predictedClass={predicted_class_display}
+            confidenceLabel={confidence_label}
+            riskLevel={risk_level}
+            intakeSummary={`Patient reported: symptoms=${assessment.intake_data?.symptoms?.join(', ') || 'none'}, duration=${assessment.intake_data?.duration || 'unspecified'}`}
+          />
+        </div>
+      );
+    }
+
+    function ChatAssistant({ assessmentId, predictedClass, confidenceLabel, riskLevel, intakeSummary }) {
+      const [messages, setMessages] = useState([
+        {
+          role: "model",
+          content: `Hello! I am your educational skin health assistant. Based on the pattern evaluation (${predictedClass || 'Skin Concern'}, ${riskLevel} Risk), I can answer general medical questions and help you prepare for an in-person doctor visit. How can I assist you today?`
+        }
+      ]);
+      const [input, setInput] = useState("");
+      const [loading, setLoading] = useState(false);
+
+      const handleSend = async (textToSend) => {
+        const question = textToSend || input;
+        if (!question.trim() || loading) return;
+
+        const newMessages = [...messages, { role: "user", content: question }];
+        setMessages(newMessages);
+        setInput("");
+        setLoading(true);
+
+        try {
+          const resp = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              assessment_id: assessmentId,
+              message: question,
+              history: newMessages.slice(-6).map(m => ({ role: m.role, content: m.content })),
+              predicted_class: predictedClass,
+              confidence_label: confidenceLabel,
+              risk_level: riskLevel,
+              intake_summary: intakeSummary
+            })
+          });
+
+          if (resp.ok) {
+            const data = await resp.json();
+            setMessages([...newMessages, { role: "model", content: data.reply, isFallback: data.is_fallback }]);
+          } else {
+            setMessages([...newMessages, {
+              role: "model",
+              content: "I am currently unable to reach the online assistant. Please consult a qualified physician or dermatologist directly for questions about your skin.",
+              isFallback: true
+            }]);
+          }
+        } catch (e) {
+          setMessages([...newMessages, {
+            role: "model",
+            content: "Network error occurred while contacting the assistant. Please consult a healthcare professional in person.",
+            isFallback: true
+          }]);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      return (
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <h3 className="text-sm font-bold text-slate-900">Gemini Educational Assistant</h3>
+              <p className="text-[11px] text-slate-400">Ask follow-up questions within strict clinical boundaries</p>
+            </div>
+            <span className="text-[10px] bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-medium">
+              No Name or Image Sent
+            </span>
+          </div>
+
+          <div className="h-64 overflow-y-auto space-y-3 pr-1 text-xs">
+            {messages.map((m, idx) => (
+              <div
+                key={idx}
+                className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              >
+                <div
+                  className={`max-w-[85%] rounded-2xl px-4 py-2.5 leading-relaxed ${
+                    m.role === 'user'
+                      ? 'bg-sky-600 text-white font-medium rounded-tr-none'
+                      : 'bg-slate-100 text-slate-800 rounded-tl-none border border-slate-200/60'
+                  }`}
+                >
+                  <div className="whitespace-pre-line">{m.content}</div>
+                  {m.isFallback && (
+                    <div className="mt-1 text-[10px] text-amber-700 font-semibold border-t border-amber-200/50 pt-1">
+                      Offline Educational Mode
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+            {loading && (
+              <div className="flex justify-start">
+                <div className="bg-slate-100 text-slate-500 rounded-2xl rounded-tl-none px-4 py-2.5 text-xs flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-sky-500 animate-bounce"></span>
+                  <span className="w-2 h-2 rounded-full bg-sky-500 animate-bounce [animation-delay:0.2s]"></span>
+                  <span className="w-2 h-2 rounded-full bg-sky-500 animate-bounce [animation-delay:0.4s]"></span>
+                  <span>Formulating educational response...</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {SUGGESTED_PROMPTS.map((prompt, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => handleSend(prompt)}
+                className="text-[11px] bg-slate-50 hover:bg-sky-50 hover:text-sky-700 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-600 transition"
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSend();
+            }}
+            className="flex gap-2 pt-2 border-t border-slate-100"
+          >
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask an educational question about this condition..."
+              className="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            />
+            <button
+              type="submit"
+              disabled={!input.trim() || loading}
+              className="px-4 py-2 bg-sky-600 hover:bg-sky-700 disabled:bg-slate-200 text-white font-bold text-xs rounded-xl transition"
+            >
+              Send
+            </button>
+          </form>
+
+          <p className="text-[10px] text-slate-400 italic text-center">
+            Notice: The assistant does not diagnose or prescribe. Only non-identifying assessment labels and question context are processed.
+          </p>
+        </div>
+      );
+    }
+
+    function HistoryPanel({ onSelectRecord }) {
+      const [history, setHistory] = useState([]);
+      const [loading, setLoading] = useState(true);
+      const [error, setError] = useState(null);
+      const [deleteConfirmId, setDeleteConfirmId] = useState(null);
+
+      const fetchHistory = async () => {
+        setLoading(true);
+        try {
+          const resp = await fetch("/api/history");
+          if (resp.ok) {
+            const data = await resp.json();
+            setHistory(data);
+          } else {
+            setError("Failed to load local history records.");
+          }
+        } catch (e) {
+          setError("Network error loading local history.");
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      useEffect(() => {
+        fetchHistory();
+      }, []);
+
+      const handleDelete = async (id) => {
+        try {
+          const resp = await fetch(`/api/history/${id}`, { method: "DELETE" });
+          if (resp.ok) {
+            setHistory(history.filter(item => item.id !== id));
+            setDeleteConfirmId(null);
+          } else {
+            alert("Could not delete record.");
+          }
+        } catch (e) {
+          alert("Error deleting record.");
+        }
+      };
+
+      const riskBadgeStyles = {
+        High: "bg-red-100 text-red-800 border-red-300",
+        Medium: "bg-amber-100 text-amber-800 border-amber-300",
+        Low: "bg-emerald-100 text-emerald-800 border-emerald-300"
+      };
+
+      return (
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-2">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900">
+                Locally Saved Assessments
+              </h2>
+              <p className="text-xs text-slate-500">
+                Your private assessment history. Only your account and authorized doctors can access these records.
+              </p>
+            </div>
+            <button
+              onClick={fetchHistory}
+              className="text-xs text-slate-600 hover:text-slate-900 font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition self-start sm:self-auto"
+            >
+              ðŸ”„ Refresh
+            </button>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600">
+            <b>Privacy:</b> Your history is linked to your account. Images are served only after the server checks your access.
+          </div>
+
+          {loading ? (
+            <div className="py-12 text-center text-slate-400 text-xs">
+              Loading locally saved assessments...
+            </div>
+          ) : error ? (
+            <div className="py-8 text-center text-rose-500 text-xs">{error}</div>
+          ) : history.length === 0 ? (
+            <div className="py-12 text-center text-slate-400 text-xs">
+              No saved assessments found yet. Upload and assess an image to save your first record.
+            </div>
+          ) : (
+            <div className="divide-y divide-slate-100">
+              {history.map(item => (
+                <div key={item.id} className="py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-14 h-14 rounded-lg overflow-hidden border border-slate-200 bg-slate-900 flex-shrink-0">
+                      <img
+                        src={item.image_url}
+                        alt={item.predicted_class_display}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h4 className="text-sm font-bold text-slate-900">{item.patient_name}</h4>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border uppercase tracking-wider ${riskBadgeStyles[item.risk_level] || 'bg-slate-100 text-slate-800'}`}>
+                          {item.risk_level} Risk
+                        </span>
+                        {item.emergency_triggered && (
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-red-600 text-white uppercase">
+                            Emergency
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs font-semibold text-slate-700 mt-0.5">{item.predicted_class_display}</p>
+                      <p className="text-[11px] text-slate-400">
+                        Confidence: {(item.model_confidence * 100).toFixed(1)}%  |  {item.created_at}
+                      </p>
+                      {item.lesion_analysis?.lesions?.length>0&&<p className="text-[11px] font-semibold text-slate-600">{item.lesion_analysis.lesions.length} lesion crops Â· diameters in pixels</p>}
+                      {item.lesion_analysis?.lesions?.length>0&&<div className="mt-1 flex max-w-xl flex-wrap gap-1.5">{item.lesion_analysis.lesions.slice(0,8).map((l,i)=><div key={i} className="w-16 rounded border border-slate-200 bg-white p-1"><img src={l.crop_data_url} alt={`Lesion crop ${i+1}`} className="h-12 w-full rounded object-cover"/><span className="text-[9px] font-bold text-slate-700">{l.diameter_px} px</span></div>)}{item.lesion_analysis.lesions.length>8&&<span className="self-center text-[10px] text-slate-500">+{item.lesion_analysis.lesions.length-8} more</span>}</div>}
+                      {item.doctor_note&&<p className="mt-1 max-w-xl rounded bg-emerald-50 p-2 text-xs text-emerald-900"><b>Doctor note:</b> {item.doctor_note}</p>}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 self-end sm:self-center">
+                    <a
+                      href={`/api/report/${item.id}/pdf`}
+                      download
+                      className="px-3 py-1.5 bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 text-xs font-semibold rounded-lg transition"
+                    >
+                      ðŸ“„ Download PDF
+                    </a>
+
+                    {deleteConfirmId === item.id ? (
+                      <div className="flex items-center gap-1.5 bg-red-50 p-1 rounded-lg border border-red-200">
+                        <span className="text-[11px] text-red-800 font-bold px-1">Delete?</span>
+                        <button
+                          onClick={() => handleDelete(item.id)}
+                          className="px-2 py-1 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded"
+                        >
+                          Yes
+                        </button>
+                        <button
+                          onClick={() => setDeleteConfirmId(null)}
+                          className="px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded"
+                        >
+                          No
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => setDeleteConfirmId(item.id)}
+                        className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition text-sm"
+                        title="Delete record and image permanently"
+                      >
+                        ðŸ—‘ï¸
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function PlacesFinder() {
+      const [queryLocation, setQueryLocation] = useState("");
+      const [placesData, setPlacesData] = useState(null);
+      const [loading, setLoading] = useState(false);
+      const [searched, setSearched] = useState(false);
+
+      const handleSearch = async (e) => {
+        e?.preventDefault();
+        if (!queryLocation.trim()) return;
+
+        setLoading(true);
+        setSearched(true);
+
+        try {
+          const resp = await fetch(`/api/places?location=${encodeURIComponent(queryLocation.trim())}`);
+          if (resp.ok) {
+            const data = await resp.json();
+            setPlacesData(data);
+          } else {
+            setPlacesData({
+              results: [],
+              is_fallback: true,
+              query: queryLocation,
+              disclaimer: "Could not retrieve local specialist listings.",
+              attribution: "Â© OpenStreetMap contributors Â© CARTO"
+            });
+          }
+        } catch (err) {
+          setPlacesData({
+            results: [],
+            is_fallback: true,
+            query: queryLocation,
+            disclaimer: "Network connection error.",
+            attribution: "Â© OpenStreetMap contributors Â© CARTO"
+          });
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      return (
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+          <div className="border-b border-slate-100 pb-3">
+            <h2 className="text-lg font-bold text-slate-900">
+              Nearby Dermatologists & Skin Clinics
+            </h2>
+            <p className="text-xs text-slate-500 mt-1">
+              Search for nearby clinical facilities and dermatologists in your area. Results are ranked by review rating and count.
+            </p>
+          </div>
+
+          <form onSubmit={handleSearch} className="flex gap-2">
+            <input
+              type="text"
+              required
+              placeholder="Enter city, neighborhood, or postal code (e.g. Lahore, Gulberg, 54000)..."
+              value={queryLocation}
+              onChange={(e) => setQueryLocation(e.target.value)}
+              className="flex-1 text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            />
+            <button
+              type="submit"
+              disabled={loading || !queryLocation.trim()}
+              className="px-5 py-2.5 bg-sky-600 hover:bg-sky-700 disabled:bg-slate-200 text-white font-bold text-xs sm:text-sm rounded-xl transition shadow"
+            >
+              {loading ? "Searching..." : "Search Area"}
+            </button>
+          </form>
+
+          {searched && (
+            <div className="space-y-4 pt-2">
+              {placesData?.is_fallback && (
+                <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs text-sky-900 space-y-2">
+                  <p className="font-semibold">
+                    Local specialist listings are unavailable:
+                  </p>
+                  <p className="text-slate-600">
+                    You can directly view and explore certified dermatologists and skin clinics in <b>"{placesData.query}"</b> on Google Maps:
+                  </p>
+                  <a
+                    href={placesData.search_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition"
+                  >
+                    <span>Open Google Maps Search â†—</span>
+                  </a>
+                </div>
+              )}
+
+              {placesData?.results?.length > 0 && (
+                <div className="space-y-3">
+                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                    Top Rated Nearby Options ({placesData.results.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {placesData.results.map((place, idx) => (
+                      <div key={idx} className="border border-slate-200 rounded-xl p-4 hover:border-sky-300 hover:shadow-sm transition bg-white flex flex-col justify-between">
+                        <div>
+                          <div className="flex justify-between items-start gap-2">
+                            <h4 className="text-sm font-bold text-slate-900">{place.name}</h4>
+                            {place.rating && (
+                              <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                                â˜… {place.rating.toFixed(1)} <span className="text-[10px] text-amber-600 font-normal">({place.user_ratings_total})</span>
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{place.vicinity}</p>
+                        </div>
+
+                        <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
+                          <span className={`text-[10px] font-semibold ${place.open_now === true ? 'text-emerald-600' : 'text-slate-400'}`}>
+                            {place.open_now === true ? 'Open Now' : (place.open_now === false ? 'Closed' : 'Status unverified')}
+                          </span>
+                          <a
+                            href={place.maps_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-xs text-sky-600 hover:text-sky-800 font-bold"
+                          >
+                            View on Maps â†’
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="border-t border-slate-100 pt-3 text-[11px] text-slate-400 space-y-1">
+                <p><b>Notice:</b> {placesData?.disclaimer || "Nearby options, not clinical endorsements."}</p>
+                <p className="font-semibold text-slate-500">{placesData?.attribution || "Â© OpenStreetMap contributors Â© CARTO"}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function DisclaimerModal({ isOpen, onClose }) {
+      if (!isOpen) return null;
+
+      return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200">
+            <div className="flex items-center gap-3 text-sky-600 mb-4">
+              <div className="p-3 bg-sky-50 rounded-xl font-bold text-xl">
+                â„¹ï¸
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-slate-900">Educational Assessment Prototype</h2>
+                <p className="text-xs text-slate-500 font-medium">Important Safety Notice & Privacy Disclosures</p>
+              </div>
+            </div>
+
+            <div className="space-y-3 text-sm text-slate-600 leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-900">
+                <p className="font-semibold text-xs uppercase tracking-wider mb-1">Not a Medical Diagnosis or Prescription</p>
+                <p className="text-xs">
+                  This application is an educational prototype developed for a machine learning demonstration. It does <b>NOT</b> diagnose skin diseases, prescribe treatments, or guarantee clinical accuracy. The model can make incorrect predictions.
+                </p>
+              </div>
+
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700">
+                <p className="font-semibold text-xs uppercase tracking-wider mb-1">Emergency Warning Protocol</p>
+                <p className="text-xs">
+                  If you experience difficulty breathing, sudden facial/throat swelling, spreading redness with high fever, or heavy bleeding, seek emergency medical care immediately at an emergency room or call 911 / 1122.
+                </p>
+              </div>
+
+              <div className="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sky-900">
+                <p className="font-semibold text-xs uppercase tracking-wider mb-1">Local Privacy & Data Minimization</p>
+                <p className="text-xs">
+                  Your patient name and uploaded photograph are stored exclusively on this local computer. They are <b>NEVER</b> sent to external AI servers. When follow-up chat is used, only non-identifying health parameters and the predicted pattern category are queried.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex justify-end">
+              <button
+                onClick={onClose}
+                className="px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm rounded-xl transition shadow-md"
+              >
+                I Understand & Agree
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

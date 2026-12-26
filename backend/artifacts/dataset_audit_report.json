@@ -1,0 +1,2228 @@
+{
+  "dataset_path": "C:\\Users\\Nehal Ahmad\\OneDrive\\Desktop\\Documents\\5th Semester\\AI\\Skin Disease Project",
+  "total_files_scanned": 17857,
+  "valid_images": 17856,
+  "corrupt_files": [
+    {
+      "path": "acne\\acne.py",
+      "error": "Image decode error: cannot identify image file 'acne\\\\acne.py'"
+    }
+  ],
+  "classes": {
+    "acne": {
+      "folder_name": "acne",
+      "total_files": 1186,
+      "valid_images": 1185,
+      "corrupt_count": 1,
+      "formats": {
+        "JPEG": 991,
+        "PNG": 194
+      }
+    },
+    "cellulitis": {
+      "folder_name": "cellulitis",
+      "total_files": 1155,
+      "valid_images": 1155,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1132,
+        "PNG": 23
+      }
+    },
+    "dark_spots or Hyperpigmentation": {
+      "folder_name": "dark_spots or Hyperpigmentation",
+      "total_files": 1057,
+      "valid_images": 1057,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1057
+      }
+    },
+    "Eczema": {
+      "folder_name": "Eczema",
+      "total_files": 1192,
+      "valid_images": 1192,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1192
+      }
+    },
+    "Herpes": {
+      "folder_name": "Herpes",
+      "total_files": 1054,
+      "valid_images": 1054,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1054
+      }
+    },
+    "Impetigo": {
+      "folder_name": "Impetigo",
+      "total_files": 1297,
+      "valid_images": 1297,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1234,
+        "PNG": 63
+      }
+    },
+    "normal": {
+      "folder_name": "normal",
+      "total_files": 1240,
+      "valid_images": 1240,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1228,
+        "MPO": 12
+      }
+    },
+    "Psoriasis": {
+      "folder_name": "Psoriasis",
+      "total_files": 908,
+      "valid_images": 908,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 908
+      }
+    },
+    "Rashes": {
+      "folder_name": "Rashes",
+      "total_files": 1203,
+      "valid_images": 1203,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1203
+      }
+    },
+    "Ringworm": {
+      "folder_name": "Ringworm",
+      "total_files": 1025,
+      "valid_images": 1025,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1025
+      }
+    },
+    "Rosacea": {
+      "folder_name": "Rosacea",
+      "total_files": 1211,
+      "valid_images": 1211,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1211
+      }
+    },
+    "Scabies": {
+      "folder_name": "Scabies",
+      "total_files": 1220,
+      "valid_images": 1220,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1220
+      }
+    },
+    "skin_cancer": {
+      "folder_name": "skin_cancer",
+      "total_files": 1010,
+      "valid_images": 1010,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1010
+      }
+    },
+    "urticaria_hives": {
+      "folder_name": "urticaria_hives",
+      "total_files": 1204,
+      "valid_images": 1204,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 1204
+      }
+    },
+    "Vitiligo": {
+      "folder_name": "Vitiligo",
+      "total_files": 795,
+      "valid_images": 795,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 795
+      }
+    },
+    "wrinkle": {
+      "folder_name": "wrinkle",
+      "total_files": 1100,
+      "valid_images": 1100,
+      "corrupt_count": 0,
+      "formats": {
+        "JPEG": 900,
+        "PNG": 200
+      }
+    }
+  },
+  "format_distribution": {
+    "JPEG": 17364,
+    "PNG": 480,
+    "MPO": 12
+  },
+  "dimensions": {
+    "min_width": 64,
+    "max_width": 8688,
+    "min_height": 41,
+    "max_height": 5792
+  },
+  "exact_duplicates": [
+    {
+      "hash": "d85521fcec16da96b5f764322db50d85",
+      "count": 2,
+      "paths": [
+        "acne\\acne107.png",
+        "acne\\acne145.png"
+      ]
+    },
+    {
+      "hash": "3f04785d353f43f70767263ca66bc04d",
+      "count": 2,
+      "paths": [
+        "acne\\acne108.png",
+        "acne\\acne40.png"
+      ]
+    },
+    {
+      "hash": "af9351f96a146d880b77279572190c3e",
+      "count": 2,
+      "paths": [
+        "acne\\acne13.png",
+        "acne\\acne14.png"
+      ]
+    },
+    {
+      "hash": "b9d02215f13103d9ce65344d4f01adc8",
+      "count": 2,
+      "paths": [
+        "acne\\acne139.png",
+        "acne\\acne55.png"
+      ]
+    },
+    {
+      "hash": "018a5eb69204070c1106051e3e9f4d1b",
+      "count": 2,
+      "paths": [
+        "acne\\acne142.png",
+        "acne\\acne5.png"
+      ]
+    },
+    {
+      "hash": "7bd129af9b88716c11a26f6507b1f483",
+      "count": 2,
+      "paths": [
+        "acne\\acne151.png",
+        "acne\\acne197.png"
+      ]
+    },
+    {
+      "hash": "9c66b7c274bf1007837e04b2405cafe4",
+      "count": 2,
+      "paths": [
+        "acne\\acne16.png",
+        "acne\\acne39.png"
+      ]
+    },
+    {
+      "hash": "3651aa683a61a5744b06b7ba1f77797b",
+      "count": 2,
+      "paths": [
+        "acne\\acne184.png",
+        "acne\\acne73.png"
+      ]
+    },
+    {
+      "hash": "0f59cbaf4e2163272a95266b6eaf8f2f",
+      "count": 2,
+      "paths": [
+        "acne\\acne22.png",
+        "acne\\acne44.png"
+      ]
+    },
+    {
+      "hash": "21b05a17fec5da986e06f13239b3808a",
+      "count": 2,
+      "paths": [
+        "acne\\acne35.png",
+        "acne\\acne67.png"
+      ]
+    },
+    {
+      "hash": "777667321319c0d08f9ca3efd352abff",
+      "count": 2,
+      "paths": [
+        "acne\\acne37.png",
+        "acne\\acne4.png"
+      ]
+    },
+    {
+      "hash": "c81d4f576b276b3472b3b81b747ab45e",
+      "count": 2,
+      "paths": [
+        "acne\\acne48.png",
+        "acne\\acne65.png"
+      ]
+    },
+    {
+      "hash": "c322ccfca76672950b3a53ab991913c0",
+      "count": 2,
+      "paths": [
+        "acne\\acne56.png",
+        "acne\\acne9.png"
+      ]
+    },
+    {
+      "hash": "7222720571323f0a0dafa629374c315e",
+      "count": 2,
+      "paths": [
+        "acne\\acne59.png",
+        "acne\\acne75.png"
+      ]
+    },
+    {
+      "hash": "54a88ded61e725a558b27b81ae722d45",
+      "count": 2,
+      "paths": [
+        "acne\\Acne_21.jpg",
+        "acne\\Acne_322.jpg"
+      ]
+    },
+    {
+      "hash": "2164902ff37d993175eff01bea67bd5a",
+      "count": 2,
+      "paths": [
+        "acne\\Acne_30.jpg",
+        "acne\\Acne_331.jpg"
+      ]
+    },
+    {
+      "hash": "0b5e4cdde6241447069fefa31ac8b12e",
+      "count": 3,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\10.jpg",
+        "dark_spots or Hyperpigmentation\\75.jpg",
+        "dark_spots or Hyperpigmentation\\b7352747-70da-47a1-8187-921ccbe20a25.jpg"
+      ]
+    },
+    {
+      "hash": "0a328d804628d57870f72527a9add77a",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\101.jpg",
+        "dark_spots or Hyperpigmentation\\4aa701fc-4412-4dd7-9faa-e03929c425be.jpg"
+      ]
+    },
+    {
+      "hash": "5f1f86570fdec66935b34e2a8c28603a",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\103.jpg",
+        "dark_spots or Hyperpigmentation\\30.jpg"
+      ]
+    },
+    {
+      "hash": "22e29f43f082112d235a3a072bd92558",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\104.jpg",
+        "dark_spots or Hyperpigmentation\\47cc95ed-7705-456d-8e49-9a364c64ba96.jpg"
+      ]
+    },
+    {
+      "hash": "06a0dd32083b4695f88e61b73f2ca1ce",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\110.jpg",
+        "dark_spots or Hyperpigmentation\\28d57376-7104-46f9-9808-a677ad93d838.jpg"
+      ]
+    },
+    {
+      "hash": "1a30fa7dd72e76b2ee6da10941abe7f6",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\12.jpg",
+        "dark_spots or Hyperpigmentation\\73.jpg"
+      ]
+    },
+    {
+      "hash": "bfda7e86994e46085539f7a74705e3ea",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\14.jpg",
+        "dark_spots or Hyperpigmentation\\15.jpg"
+      ]
+    },
+    {
+      "hash": "170148eeb3984d02b3f7bea6aa3339d9",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\17.jpg",
+        "dark_spots or Hyperpigmentation\\42.jpg"
+      ]
+    },
+    {
+      "hash": "73a44dbac4a8832e8b8426bff0c87fcc",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\18.jpg",
+        "dark_spots or Hyperpigmentation\\d1c767e5-1eca-48d8-bc78-a30a20fe588b.jpg"
+      ]
+    },
+    {
+      "hash": "3d8cd93d879095edc49987d64a4f16a8",
+      "count": 3,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\19.jpg",
+        "dark_spots or Hyperpigmentation\\40248490-a411-40ad-8e66-fcf69487b14d.jpg",
+        "dark_spots or Hyperpigmentation\\91.jpg"
+      ]
+    },
+    {
+      "hash": "e6ba8bfbdc4023bc57656fba281671f5",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\2.jpg",
+        "dark_spots or Hyperpigmentation\\23132798-f888-4459-ae54-140ad78f18e8.jpg"
+      ]
+    },
+    {
+      "hash": "7d7bcb62404b64cf1f063a3be78780b0",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\20.jpg",
+        "dark_spots or Hyperpigmentation\\78.jpg"
+      ]
+    },
+    {
+      "hash": "e6dd067f3848616290d3910f5a76ac5d",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\32.jpg",
+        "dark_spots or Hyperpigmentation\\6.jpg"
+      ]
+    },
+    {
+      "hash": "efea48d430b16156942d58b644069324",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\38.jpg",
+        "dark_spots or Hyperpigmentation\\8386c412-a76b-477a-a5d5-776396d5c145.jpg"
+      ]
+    },
+    {
+      "hash": "8cd8e8c3d642b6839d29d80a2f692145",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\39.jpg",
+        "dark_spots or Hyperpigmentation\\3abac4b8-0219-4f6e-a2fb-732b5f7b91ed.jpg"
+      ]
+    },
+    {
+      "hash": "e5bf0d8bf6191247484d1498d50a6594",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\41.jpg",
+        "dark_spots or Hyperpigmentation\\95.jpg"
+      ]
+    },
+    {
+      "hash": "67636f5a62b2494a980d1931f4f59469",
+      "count": 3,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\48.jpg",
+        "dark_spots or Hyperpigmentation\\5b4d1a18-8f5f-4964-a749-b7ca4688dbfd.jpg",
+        "dark_spots or Hyperpigmentation\\62.jpg"
+      ]
+    },
+    {
+      "hash": "dff0adc384386c804b1bff38f6dd61c1",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\5.jpg",
+        "dark_spots or Hyperpigmentation\\65ebca0f-b426-486b-b5ff-68f23466b98a.jpg"
+      ]
+    },
+    {
+      "hash": "8a229540a093cf6ee9199b9915384380",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\50.jpg",
+        "dark_spots or Hyperpigmentation\\b43985cb-8464-49ba-ac88-72c1875b821d.jpg"
+      ]
+    },
+    {
+      "hash": "0f56fe77a0b450766cfe2db508fa6e45",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\57.jpg",
+        "dark_spots or Hyperpigmentation\\80.jpg"
+      ]
+    },
+    {
+      "hash": "6b50bf8f24e078ff02a71f7be1273472",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\68.jpg",
+        "dark_spots or Hyperpigmentation\\92.jpg"
+      ]
+    },
+    {
+      "hash": "d1de4c17bbab935038f752c9a9e0698a",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\7.jpg",
+        "dark_spots or Hyperpigmentation\\e1612965-7f3e-4bdc-a891-00ce46175442.jpg"
+      ]
+    },
+    {
+      "hash": "48655de54bdfb80093829b4b1a6655fe",
+      "count": 3,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\70.jpg",
+        "dark_spots or Hyperpigmentation\\8.jpg",
+        "dark_spots or Hyperpigmentation\\a50f65f5-2bc8-48da-95ef-0c4ba7ee1747.jpg"
+      ]
+    },
+    {
+      "hash": "e342e4ca2e93a09187a355e33c190ea4",
+      "count": 3,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\71.jpg",
+        "dark_spots or Hyperpigmentation\\8d0f3bca-f2d1-4328-b005-ecbcdb1a8035.jpg",
+        "dark_spots or Hyperpigmentation\\96.jpg"
+      ]
+    },
+    {
+      "hash": "dbed00f2c8259aee6e392f3880b2c158",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\72.jpg",
+        "dark_spots or Hyperpigmentation\\98.jpg"
+      ]
+    },
+    {
+      "hash": "c3a244bf49376600b80eeb1de81c5f0e",
+      "count": 2,
+      "paths": [
+        "dark_spots or Hyperpigmentation\\77.jpg",
+        "dark_spots or Hyperpigmentation\\b73e1741-6bc7-46d9-ae23-252f89fa4aac.jpg"
+      ]
+    },
+    {
+      "hash": "adaa45d4606aeb9ca33a1d2ed3487c4e",
+      "count": 2,
+      "paths": [
+        "Eczema\\03EczemaExcoriated.jpeg",
+        "Eczema\\t-eczema-leg-7.jpg"
+      ]
+    },
+    {
+      "hash": "aef207051a59e54bdd6b0371fac45023",
+      "count": 2,
+      "paths": [
+        "Eczema\\03EczemaExcoriated011204.jpeg",
+        "Eczema\\t-eczema-leg-8.jpg"
+      ]
+    },
+    {
+      "hash": "b1a001916d77fef0383516de39cccbc6",
+      "count": 2,
+      "paths": [
+        "Eczema\\05atopicChild0828062.jpeg",
+        "Eczema\\05atopicWrist0828064.jpeg"
+      ]
+    },
+    {
+      "hash": "5eb77c06a41980001b6dfc5773f63144",
+      "count": 2,
+      "paths": [
+        "Eczema\\05AtopicWrist.jpeg",
+        "Eczema\\05AtopicWristq.jpeg"
+      ]
+    },
+    {
+      "hash": "2e73566ff0a8d1a6b1853812db2dfd2d",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-hand-114.jpeg",
+        "Eczema\\t-eczema-hand-114.jpg"
+      ]
+    },
+    {
+      "hash": "9bf09cff70dd4555654be2c9dd8990f9",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-hand-122.jpeg",
+        "Eczema\\t-eczema-hand-122.jpg"
+      ]
+    },
+    {
+      "hash": "52bd78d9dcc409445fcd443c5153ebc3",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-hand-135.jpeg",
+        "Eczema\\t-eczema-hand-135.jpg"
+      ]
+    },
+    {
+      "hash": "9e3ae9c7b5d65271a4b6960d5ff7d573",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-hand-136.jpeg",
+        "Eczema\\t-eczema-hand-136.jpg"
+      ]
+    },
+    {
+      "hash": "45b148d1c3d70943970694fea22de8c8",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-hand-161.jpeg",
+        "Eczema\\t-eczema-hand-161.jpg"
+      ]
+    },
+    {
+      "hash": "eaee66ff36d6027c77c00801e334b874",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-hand-166.jpeg",
+        "Eczema\\t-eczema-hand-166.jpg"
+      ]
+    },
+    {
+      "hash": "accca1be29711442248ff86177a7473c",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-hand-169.jpeg",
+        "Eczema\\t-eczema-hand-169.jpg"
+      ]
+    },
+    {
+      "hash": "844d5423a6d7287ea571be9273cdbfc4",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-hand-92.jpeg",
+        "Eczema\\t-eczema-hand-92.jpg"
+      ]
+    },
+    {
+      "hash": "3637f1267629a1c3e1f512e1c71b1292",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-lids-9.jpeg",
+        "Eczema\\t-eczema-lids-9.jpg"
+      ]
+    },
+    {
+      "hash": "2fdf341d7c7c8e3c20b2f0d1ead17c68",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-nummular-117.jpeg",
+        "Eczema\\t-eczema-nummular-117.jpg"
+      ]
+    },
+    {
+      "hash": "be5453625240bb50a82b7ef4d8e3fa52",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-nummular-126.jpeg",
+        "Eczema\\t-eczema-nummular-126.jpg"
+      ]
+    },
+    {
+      "hash": "5681efece826babe5af03faeb1b15bf6",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-nummular-130.jpeg",
+        "Eczema\\t-eczema-nummular-130.jpg"
+      ]
+    },
+    {
+      "hash": "bcad86b2258236053cb4e67c5bbcb83a",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-nummular-17.jpeg",
+        "Eczema\\t-eczema-nummular-17.jpg"
+      ]
+    },
+    {
+      "hash": "ade1d0d3ff4450236d4479acfc182cbb",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-nummular-187.jpeg",
+        "Eczema\\t-eczema-nummular-187.jpg"
+      ]
+    },
+    {
+      "hash": "3ece49e650e60c9c6508b8876df88501",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-nummular-189.jpeg",
+        "Eczema\\t-eczema-nummular-189.jpg"
+      ]
+    },
+    {
+      "hash": "4d27fab9955ded412e5607c320fd845f",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-nummular-9.jpeg",
+        "Eczema\\t-eczema-nummular-9.jpg"
+      ]
+    },
+    {
+      "hash": "24f9fc7cebd6ca902cd0cee10a899294",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-subacute-18.jpeg",
+        "Eczema\\t-eczema-leg-4.jpg"
+      ]
+    },
+    {
+      "hash": "ea9eda90132407427ad6aae7327b880a",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-subacute-33.jpeg",
+        "Eczema\\t-eczema-subacute-33.jpg"
+      ]
+    },
+    {
+      "hash": "9566f985b2499ae27f7967a36e1cb144",
+      "count": 3,
+      "paths": [
+        "Eczema\\eczema-subacute-36.jpeg",
+        "Eczema\\t-eczema-subacute-36.jpg",
+        "Eczema\\t-eczema-trunk-generalized-25.jpg"
+      ]
+    },
+    {
+      "hash": "ad8e121d5e97b9f2f3eaed6da966d5c8",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-trunk-generalized-20.jpeg",
+        "Eczema\\t-eczema-trunk-generalized-20.jpg"
+      ]
+    },
+    {
+      "hash": "52d2238e6a416d2c7bbb3da96912f4da",
+      "count": 2,
+      "paths": [
+        "Eczema\\eczema-trunk-generalized-5.jpeg",
+        "Eczema\\t-eczema-trunk-generalized-5.jpg"
+      ]
+    },
+    {
+      "hash": "7b0f1bb9e56e754beeb4113dd138bef4",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-hand-95.jpg",
+        "Eczema\\t-eczema-hand-96.jpg"
+      ]
+    },
+    {
+      "hash": "c07b8cca5ee58c8e0cf1a56ff61b2fbc",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-leg-6.jpg",
+        "Eczema\\t-eczema-subacute-42.jpg"
+      ]
+    },
+    {
+      "hash": "38de7295a05e551a184c4d3caa0fbd97",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-nummular-118.jpg",
+        "Eczema\\t-eczema-nummular-128.jpg"
+      ]
+    },
+    {
+      "hash": "1525fc7a121725b29b29a142368d20e9",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-nummular-20.jpg",
+        "Eczema\\t-eczema-subacute-50.jpg"
+      ]
+    },
+    {
+      "hash": "ab5f5bffa089fa83c88b362fa392451c",
+      "count": 3,
+      "paths": [
+        "Eczema\\t-eczema-penis-1.jpg",
+        "Eczema\\t-eczema-subacute-51.jpg",
+        "Eczema\\t-eczema-subacute-52.jpg"
+      ]
+    },
+    {
+      "hash": "fa21271f81c72d9934a6f0f9cb179898",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-13.jpg",
+        "Eczema\\t-eczema-subacute-14.jpg"
+      ]
+    },
+    {
+      "hash": "527a7953d626a3b52348b136132d09ce",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-19.jpg",
+        "Eczema\\t-eczema-trunk-generalized-35.jpg"
+      ]
+    },
+    {
+      "hash": "73e37cf02ca8d4d7987822a27804558a",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-20.jpg",
+        "Eczema\\t-eczema-trunk-generalized-34.jpg"
+      ]
+    },
+    {
+      "hash": "65d4c1aa8a3603594e027a1ecc0ea293",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-28.jpg",
+        "Eczema\\t-eczema-trunk-generalized-29.jpg"
+      ]
+    },
+    {
+      "hash": "ea90419b0b4342956a2933d7dc2097e2",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-32.jpg",
+        "Eczema\\t-eczema-trunk-generalized-27.jpg"
+      ]
+    },
+    {
+      "hash": "782142901f438c02476831e44c4522db",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-45.jpg",
+        "Eczema\\t-eczema-trunk-generalized-21.jpg"
+      ]
+    },
+    {
+      "hash": "3bbf16ba61bfc1182678daae4a14d368",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-46.jpg",
+        "Eczema\\t-eczema-trunk-generalized-15.jpg"
+      ]
+    },
+    {
+      "hash": "df8373a7d3e37c2e9574c5c31499b7b7",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-47.jpg",
+        "Eczema\\t-eczema-trunk-generalized-12.jpg"
+      ]
+    },
+    {
+      "hash": "e636cbb961d91589c4e8656dec3ae34e",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-48.jpg",
+        "Eczema\\t-eczema-trunk-generalized-11.jpg"
+      ]
+    },
+    {
+      "hash": "9743530801db06bf1a499ba454e8e55b",
+      "count": 2,
+      "paths": [
+        "Eczema\\t-eczema-subacute-53.jpg",
+        "Eczema\\t-eczema-trunk-generalized-3.jpg"
+      ]
+    },
+    {
+      "hash": "54bd09f54968e5d9c6257fa8b99d7998",
+      "count": 2,
+      "paths": [
+        "Impetigo\\42_BA-impetigo (2).png",
+        "Impetigo\\79_BA-impetigo (2).png"
+      ]
+    },
+    {
+      "hash": "4545650e4542548372e3c151375c91c6",
+      "count": 2,
+      "paths": [
+        "normal\\3124e132as.jpg",
+        "normal\\312asfd.jpg"
+      ]
+    },
+    {
+      "hash": "a2c24b36cf8f36e993a217fc4faca63d",
+      "count": 2,
+      "paths": [
+        "normal\\IMG_20230623_143301.jpg",
+        "normal\\IMG_20230623_143347.jpg"
+      ]
+    },
+    {
+      "hash": "1f9068d2d94c353b9d4857ee7d88a8c2",
+      "count": 2,
+      "paths": [
+        "normal\\normal_0154cd1b2bb92b9df7f9_jpg.rf.1575a89a61effef9155a826c6baa439b.jpg",
+        "normal\\normal_0154cd1b2bb92b9df7f9_jpg.rf.6e50b97271bd02f4d3a82f76ef303c2d.jpg"
+      ]
+    },
+    {
+      "hash": "99d8beb407c4cae7153ad7a5af8da000",
+      "count": 2,
+      "paths": [
+        "normal\\normal_037d2ca54ba52d645ffd_jpg.rf.61e3b67eee174011958fd23311fdbabc.jpg",
+        "normal\\normal_037d2ca54ba52d645ffd_jpg.rf.b377e131efc4aba35248ac73ddeee37e.jpg"
+      ]
+    },
+    {
+      "hash": "243a894b44f7b7fe835d3eb18b23d34f",
+      "count": 2,
+      "paths": [
+        "normal\\normal_059b3e437854f2087e1c_jpg.rf.c222b7de169d732b9f68b9e0cc464308.jpg",
+        "normal\\normal_059b3e437854f2087e1c_jpg.rf.dbd586f9c8e601a77defb305ce70b1df.jpg"
+      ]
+    },
+    {
+      "hash": "2785f81a921a9ee74f6728ee74434d8f",
+      "count": 2,
+      "paths": [
+        "normal\\normal_0b3f34580ac0aebba531_jpg.rf.6ccfad4da9a722bbe101b97fcdfd35ed.jpg",
+        "normal\\normal_0b3f34580ac0aebba531_jpg.rf.91d22d837670d43d3cbf199d6e75fd3f.jpg"
+      ]
+    },
+    {
+      "hash": "b84c581ee8ca6e82d5a9124da649e65a",
+      "count": 2,
+      "paths": [
+        "normal\\normal_0b71ab4726e465b07b5f_jpg.rf.3eb109da86b96a55a7b6bd52d5727b96.jpg",
+        "normal\\normal_0b71ab4726e465b07b5f_jpg.rf.c9b7f5256af670a1ed5fe68db09cc922.jpg"
+      ]
+    },
+    {
+      "hash": "e807dea9da3b18899d51c61a1574bd4d",
+      "count": 2,
+      "paths": [
+        "normal\\normal_2d80ca42638dddb59de3_jpg.rf.833212d09142458e458a87df3824c8f3.jpg",
+        "normal\\normal_2d80ca42638dddb59de3_jpg.rf.ecb2d812ebcbd9b34e69e47cffc65a71.jpg"
+      ]
+    },
+    {
+      "hash": "cadfd5362a0f32a0744af720c71d89e4",
+      "count": 2,
+      "paths": [
+        "normal\\normal_31749351fd7ddf1f1971_jpg.rf.063e904ebde7da34b88dc1f9eaa536d2.jpg",
+        "normal\\normal_31749351fd7ddf1f1971_jpg.rf.634dfe54ace83668b123adc705a706e1.jpg"
+      ]
+    },
+    {
+      "hash": "b0c3939a50dfe71e2347350b1470fbb0",
+      "count": 2,
+      "paths": [
+        "normal\\normal_325eb63b86afe146c314_jpg.rf.21f9e73311eeb2ff0bae2526231564c6.jpg",
+        "normal\\normal_325eb63b86afe146c314_jpg.rf.354be7344c7bb9dec73f57d130994269.jpg"
+      ]
+    },
+    {
+      "hash": "e6df6fe18bdcf1b690c4b94d70fea331",
+      "count": 2,
+      "paths": [
+        "normal\\normal_334f4043a8022c3c91e1_jpg.rf.38eb42c486acb8e35ab59f5cf9f478e4.jpg",
+        "normal\\normal_334f4043a8022c3c91e1_jpg.rf.ead1107b03c85cad10e357443120d426.jpg"
+      ]
+    },
+    {
+      "hash": "e510432d86902d20e7e7fdfe12d1c3bf",
+      "count": 2,
+      "paths": [
+        "normal\\normal_365bd9d74f42a34aa3a9_jpg.rf.c06ccb5f41669e818a4c08a1e3a7c039.jpg",
+        "normal\\normal_365bd9d74f42a34aa3a9_jpg.rf.dcbb9137bf9ba2dea54bb1c0e67479ce.jpg"
+      ]
+    },
+    {
+      "hash": "d77f5f5e8486a271f918fa33b731c799",
+      "count": 2,
+      "paths": [
+        "normal\\normal_36a4bfd6cec42fa48752_jpg.rf.4a6e6a1ee04d6a7962f30ab2b5a3794b.jpg",
+        "normal\\normal_36a4bfd6cec42fa48752_jpg.rf.6233ce067b618b3836c89aa87741a91f.jpg"
+      ]
+    },
+    {
+      "hash": "315491d0fb040d76bd94f80a2899c4a7",
+      "count": 2,
+      "paths": [
+        "normal\\normal_385fa27e0c389c2a6ceb_jpg.rf.125f9953057a5dc2765d35a32b7b0e86.jpg",
+        "normal\\normal_385fa27e0c389c2a6ceb_jpg.rf.ae9196bf9990df4c2438b269839c70fc.jpg"
+      ]
+    },
+    {
+      "hash": "1c88b66e0f251ec7a2c40e122121c024",
+      "count": 2,
+      "paths": [
+        "normal\\normal_395d1bf0d8df796280dd_jpg.rf.8ce58e70b7f88f77c817a8e078a56742.jpg",
+        "normal\\normal_395d1bf0d8df796280dd_jpg.rf.8df1515b6b274957e2b2607e78b2cfd4.jpg"
+      ]
+    },
+    {
+      "hash": "53378fa8ae6db96fb1fb625dd0900487",
+      "count": 2,
+      "paths": [
+        "normal\\normal_39a5a0a01f958ee678f7_jpg.rf.4c312ae8b53bdeb47205fbcb561199c0.jpg",
+        "normal\\normal_39a5a0a01f958ee678f7_jpg.rf.833f621880fa7bbb25b6037f0d69e680.jpg"
+      ]
+    },
+    {
+      "hash": "e7d39cdf0fe5e25095055642c63705ae",
+      "count": 2,
+      "paths": [
+        "normal\\normal_3a9aef121f54bea1361b_jpg.rf.56344f4222f46b5f5b9ddafcb56d8070.jpg",
+        "normal\\normal_3a9aef121f54bea1361b_jpg.rf.d94e39deeb4b4173397fbd172bee1f3c.jpg"
+      ]
+    },
+    {
+      "hash": "69c7c4080f2e9482255a6aa3734dbe9d",
+      "count": 2,
+      "paths": [
+        "normal\\normal_3ad884c8f098a8aa9347_jpg.rf.098f61d1f9f463302647d39afae8a17e.jpg",
+        "normal\\normal_3ad884c8f098a8aa9347_jpg.rf.5f448ca3242cb69e184ca306f27fc2b9.jpg"
+      ]
+    },
+    {
+      "hash": "3364b9099162ced49ce7158c31ab69fd",
+      "count": 2,
+      "paths": [
+        "normal\\normal_732ce4b4e1aa283b8fe1_jpg.rf.4090723ccfc81fd3ac12e4ded3e0b7df.jpg",
+        "normal\\normal_732ce4b4e1aa283b8fe1_jpg.rf.d5c80f2116fb98dc07594b832132b0e1.jpg"
+      ]
+    },
+    {
+      "hash": "d1705a9a17ed22096be9347ef929c928",
+      "count": 2,
+      "paths": [
+        "normal\\normal_73f240a2b213ce4058ab_jpg.rf.30fc64224739c55c86a39a01cdc8fd77.jpg",
+        "normal\\normal_73f240a2b213ce4058ab_jpg.rf.daf884aa625a2551e3aaedd223f7ffc9.jpg"
+      ]
+    },
+    {
+      "hash": "261d86a8bc4f4754ef5fd5c2f718d49e",
+      "count": 2,
+      "paths": [
+        "normal\\normal_77c44f7b4f0224c4b224_jpg.rf.29398b5e3a8928954d4a6077dfe8c7d1.jpg",
+        "normal\\normal_77c44f7b4f0224c4b224_jpg.rf.e09c94814dad17d40c28a85f4f917bda.jpg"
+      ]
+    },
+    {
+      "hash": "d2352205fae0675dfceee237ef8e02df",
+      "count": 2,
+      "paths": [
+        "normal\\normal_78931a468807a5e77d78_jpg.rf.b1aab7bf6b928027351fc835597266de.jpg",
+        "normal\\normal_78931a468807a5e77d78_jpg.rf.d8d014143c02e63ee8a3ad03976f3dc1.jpg"
+      ]
+    },
+    {
+      "hash": "6ba2494e5de904779e7f7932196c1d3e",
+      "count": 2,
+      "paths": [
+        "normal\\normal_79efe949d5d4b1ca655a_jpg.rf.c61c01102ca9a570901d0b0805e11e69.jpg",
+        "normal\\normal_79efe949d5d4b1ca655a_jpg.rf.fcd80c0be563897d88787eb2cb38b945.jpg"
+      ]
+    },
+    {
+      "hash": "d3c15d82eede22d98c4feb681f3aea65",
+      "count": 2,
+      "paths": [
+        "normal\\normal_7ad95964150236ee3078_jpg.rf.cc4b6ce7ab88cddd212648cc205ea983.jpg",
+        "normal\\normal_7ad95964150236ee3078_jpg.rf.ef706533995cbc561d81c9dc9088e291.jpg"
+      ]
+    },
+    {
+      "hash": "9f2670400a5c9d7f83b18fc65c04293a",
+      "count": 2,
+      "paths": [
+        "normal\\normal_7b4ef51d52fe7244b6ad_jpg.rf.99fa04aba16ee68527dc9d8510bbe4ea.jpg",
+        "normal\\normal_7b4ef51d52fe7244b6ad_jpg.rf.d97c06cb62d09b918cb167a93f60cd1d.jpg"
+      ]
+    },
+    {
+      "hash": "7a31954e771bd28f921e799009578e70",
+      "count": 2,
+      "paths": [
+        "normal\\normal_7be923370441d48ea98c_jpg.rf.52598090e7757482ac83424772ba203a.jpg",
+        "normal\\normal_7be923370441d48ea98c_jpg.rf.c9fae2b733d05e13d3b8454dd56e144b.jpg"
+      ]
+    },
+    {
+      "hash": "e22a197bab4c3bc574539cd239a8a38f",
+      "count": 2,
+      "paths": [
+        "normal\\normal_7da908e123b9da3711df_jpg.rf.26909d76c7b3ea06f4d2f5cf74a9a303.jpg",
+        "normal\\normal_7da908e123b9da3711df_jpg.rf.8443a58519835d472c85902798119ee1.jpg"
+      ]
+    },
+    {
+      "hash": "bfdb0a61a8dcb7f22e84ecf88f941bdc",
+      "count": 2,
+      "paths": [
+        "normal\\normal_800b1d9bedd36765807a_jpg.rf.9b5468927dbd3f46d17b8e2383d3c600.jpg",
+        "normal\\normal_800b1d9bedd36765807a_jpg.rf.a1b338ca07a68df98effb1a7bee6c33b.jpg"
+      ]
+    },
+    {
+      "hash": "716228a33192d7cbd39ee59e66917c7d",
+      "count": 2,
+      "paths": [
+        "normal\\normal_82b1c4a7341d87137172_jpg.rf.6b6c6ad62ca17493c05269bac9734e0f.jpg",
+        "normal\\normal_82b1c4a7341d87137172_jpg.rf.a4709fdf2a8b5a3850b5aa15663d69cd.jpg"
+      ]
+    },
+    {
+      "hash": "b72b0a42de73107b5b50cb9c8885edd7",
+      "count": 2,
+      "paths": [
+        "normal\\normal_833c06801db2c8cf4cdd_jpg.rf.3a4f147a81e3e7ac58fd7d76fc907201.jpg",
+        "normal\\normal_833c06801db2c8cf4cdd_jpg.rf.4ce1d33370835bf12170aef3903603c3.jpg"
+      ]
+    },
+    {
+      "hash": "6d4234c3f5ce0447cbd1da003ac14248",
+      "count": 2,
+      "paths": [
+        "normal\\normal_83a49f0ec50925b64e1a_jpg.rf.81993323cb9c18a29f09ca7e1e7f6e53.jpg",
+        "normal\\normal_83a49f0ec50925b64e1a_jpg.rf.e7e0ab9a0c0741e662154cbe43b902a7.jpg"
+      ]
+    },
+    {
+      "hash": "fa36d3e37675376bd10635ffc2abffe0",
+      "count": 2,
+      "paths": [
+        "normal\\normal_84f920d410c87af4f56b_jpg.rf.61ca6850a55c65063c1e45218e7f47ac.jpg",
+        "normal\\normal_84f920d410c87af4f56b_jpg.rf.8148246d47634878efa63095532b7582.jpg"
+      ]
+    },
+    {
+      "hash": "d817a4fed597c6d8cb44df17a07a80fa",
+      "count": 2,
+      "paths": [
+        "normal\\normal_8540cc64d235c2321793_jpg.rf.94371b879ae9a7d9091cdc74731323b7.jpg",
+        "normal\\normal_8540cc64d235c2321793_jpg.rf.9645a3fe726f1d50e03b8d54f85bed89.jpg"
+      ]
+    },
+    {
+      "hash": "f8f3e71b320bc0fce621d2ef6517fea3",
+      "count": 2,
+      "paths": [
+        "normal\\normal_85bc6e5799eaf14272e2_jpg.rf.abc33f8213d7e09e3bf6d877c8b2b590.jpg",
+        "normal\\normal_85bc6e5799eaf14272e2_jpg.rf.fd009cc0f5a65421bcaad872d52137ec.jpg"
+      ]
+    },
+    {
+      "hash": "d822da0accd40dcad14a0440253e680e",
+      "count": 2,
+      "paths": [
+        "normal\\normal_85d0e65990dbbe9183b2_jpg.rf.2a9e869da18b313bd78c0d777e9e34da.jpg",
+        "normal\\normal_85d0e65990dbbe9183b2_jpg.rf.529d64d3909b960af46b6305ef20ce66.jpg"
+      ]
+    },
+    {
+      "hash": "fb52c0435847d49617704b134371a4d2",
+      "count": 2,
+      "paths": [
+        "normal\\normal_882f4f2fc87b22d79d30_jpg.rf.3c4c32c4e1ece7e7e528e1268b675a4d.jpg",
+        "normal\\normal_882f4f2fc87b22d79d30_jpg.rf.fae88718e81253efd26653be43bde80f.jpg"
+      ]
+    },
+    {
+      "hash": "0129a279da4d5b61193616e526164f70",
+      "count": 2,
+      "paths": [
+        "normal\\normal_8d9da0a0dfff39f02580_jpg.rf.4222c7ed753914770326d98ff5ae2c37.jpg",
+        "normal\\normal_8d9da0a0dfff39f02580_jpg.rf.69735ace48dd0f9acec15ef92c3c1a88.jpg"
+      ]
+    },
+    {
+      "hash": "69eeb813db522fcfdd72b6e40afc9e2d",
+      "count": 2,
+      "paths": [
+        "normal\\normal_8d9e660d1006814cb698_jpg.rf.62ea3098637b2efd4a24bacf967717c7.jpg",
+        "normal\\normal_8d9e660d1006814cb698_jpg.rf.8e690613ca2739a8a60590c356da32af.jpg"
+      ]
+    },
+    {
+      "hash": "e3e01022e19fab1c6e0a3537e619feca",
+      "count": 2,
+      "paths": [
+        "normal\\normal_8da7f46dc8392108af23_jpg.rf.40e2813cb9ea0a91ce894d64a5f6bd78.jpg",
+        "normal\\normal_8da7f46dc8392108af23_jpg.rf.c21a8c31ad79056da43a2f14b9cdbed5.jpg"
+      ]
+    },
+    {
+      "hash": "2412548eeee72b0827ab28e93869e633",
+      "count": 2,
+      "paths": [
+        "normal\\normal_9260278322f4457c4213_jpg.rf.003018d069b4ab7176b5dd350f2903a8.jpg",
+        "normal\\normal_9260278322f4457c4213_jpg.rf.88f0450a38cb92f9aab9fbf48966b986.jpg"
+      ]
+    },
+    {
+      "hash": "175f220fed2f1e821c54d8e69cc740f4",
+      "count": 2,
+      "paths": [
+        "normal\\normal_98257f981d1e9bd04395_jpg.rf.107c3b264b6ee71dfbe053691ca875e9.jpg",
+        "normal\\normal_98257f981d1e9bd04395_jpg.rf.df8e67e843d1d4c4edb139d63e13b3d9.jpg"
+      ]
+    },
+    {
+      "hash": "6d1e5c913d0168dd201a8164b0999701",
+      "count": 2,
+      "paths": [
+        "normal\\WhatsApp Image 2024-12-10 at 12.39.20 PM (1).jpeg",
+        "normal\\WhatsApp Image 2024-12-10 at 12.39.20 PM.jpeg"
+      ]
+    },
+    {
+      "hash": "2785548e4bad0abf534ac5587a2c51b9",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\08PsoriasisPustular.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-101.jpeg"
+      ]
+    },
+    {
+      "hash": "801d496aed3635ea173a0e74a526ded6",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-Chronic-Plaque-131.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-87.jpeg"
+      ]
+    },
+    {
+      "hash": "acd6df546fcfb2585ecb10dfe21b93cb",
+      "count": 3,
+      "paths": [
+        "Psoriasis\\psoriasis-erythrodermic-27.jpeg",
+        "Psoriasis\\Psoriasis-Hand-34.jpeg",
+        "Psoriasis\\psoriasis-pustular-generalized-65.jpeg"
+      ]
+    },
+    {
+      "hash": "4d3284e037d12e4816dce612536b955e",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-erythrodermic-28.jpeg",
+        "Psoriasis\\Psoriasis-Hand-33.jpeg"
+      ]
+    },
+    {
+      "hash": "d869dba7302ced6f79f5377a112df470",
+      "count": 3,
+      "paths": [
+        "Psoriasis\\psoriasis-erythrodermic-29.jpeg",
+        "Psoriasis\\psoriasis-erythrodermic-30.jpeg",
+        "Psoriasis\\Psoriasis-Hand-27.jpeg"
+      ]
+    },
+    {
+      "hash": "0c7072d94946c84f9c86996135bcd55e",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-erythrodermic-31.jpeg",
+        "Psoriasis\\Psoriasis-Hand-24.jpeg"
+      ]
+    },
+    {
+      "hash": "8d394eba9655d4b29b869cf815b59d15",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-erythrodermic-32.jpeg",
+        "Psoriasis\\Psoriasis-Hand-23.jpeg"
+      ]
+    },
+    {
+      "hash": "16571c8740638bdbc598a9c39d6ca5ba",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-erythrodermic-33.jpeg",
+        "Psoriasis\\Psoriasis-Hand-22.jpeg"
+      ]
+    },
+    {
+      "hash": "6b96d482841cc8e66cf763dd52a8e69d",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-erythrodermic-34.jpeg",
+        "Psoriasis\\Psoriasis-Hand-21.jpeg"
+      ]
+    },
+    {
+      "hash": "d7cfc1a57ca57652d54fca8493f0f58a",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-Guttate-25.jpeg",
+        "Psoriasis\\Psoriasis-Guttate-41.jpeg"
+      ]
+    },
+    {
+      "hash": "2e9cee5cca47c5c44540d396bf1ef3bf",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-Guttate-26.jpeg",
+        "Psoriasis\\Psoriasis-Guttate-42.jpeg"
+      ]
+    },
+    {
+      "hash": "b030860847ceab1d8013a076a75dc639",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-Hand-1.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-193.jpeg"
+      ]
+    },
+    {
+      "hash": "314b1190fab653dada801a40ea33d664",
+      "count": 3,
+      "paths": [
+        "Psoriasis\\Psoriasis-Hand-19.jpeg",
+        "Psoriasis\\Psoriasis-Hand-20.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-137.jpeg"
+      ]
+    },
+    {
+      "hash": "70120149d7791ce8006aa1958c5cb2a2",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-Hand-25.jpeg",
+        "Psoriasis\\Psoriasis-Hand-26.jpeg"
+      ]
+    },
+    {
+      "hash": "3808118027f8170bc316a68c14fb8c1e",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-Hand-42.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-125.jpeg"
+      ]
+    },
+    {
+      "hash": "9f9e97d67d9306d6410a39d6125d8728",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-Hand-44.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-110.jpeg"
+      ]
+    },
+    {
+      "hash": "5f9bfed78b889b14ce1cd48647ec34f4",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-Hand-46.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-103.jpeg"
+      ]
+    },
+    {
+      "hash": "249b584208d3b43d4b1ce75bad56ce88",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-Hand-7.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-179.jpeg"
+      ]
+    },
+    {
+      "hash": "2a35e765b35899eca0c0499677952dd2",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-inversus-32.jpeg",
+        "Psoriasis\\PsoriasisScrotumNail.jpeg"
+      ]
+    },
+    {
+      "hash": "4c4390124e58ba8f9a08ab35d7b1aaa9",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-nails-1.jpeg",
+        "Psoriasis\\Psoriasis-nails-2.jpeg"
+      ]
+    },
+    {
+      "hash": "ac4c263ad15469bdcba5487f6ed4881f",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\Psoriasis-nails-3.jpeg",
+        "Psoriasis\\Psoriasis-nails-4.jpeg"
+      ]
+    },
+    {
+      "hash": "19597e9fd2913c92c1ede418deb08649",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-palms-soles-126.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-138.jpeg"
+      ]
+    },
+    {
+      "hash": "14f1157efe69a754697a2c2fa44038d5",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-palms-soles-79.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-80.jpeg"
+      ]
+    },
+    {
+      "hash": "eef5ab59d1fa6be4faa191daeb867256",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-palms-soles-81.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-82.jpeg"
+      ]
+    },
+    {
+      "hash": "7ac4fc29e7bb2e46ba1e9765e2b4a4d3",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-palms-soles-88.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-92.jpeg"
+      ]
+    },
+    {
+      "hash": "44e8c8f770902931c3546f4081003efb",
+      "count": 2,
+      "paths": [
+        "Psoriasis\\psoriasis-palms-soles-90.jpeg",
+        "Psoriasis\\psoriasis-palms-soles-91.jpeg"
+      ]
+    },
+    {
+      "hash": "efd583006ca187a18aa20bab93f06fc6",
+      "count": 2,
+      "paths": [
+        "Ringworm\\13TineaGroin143.jpeg",
+        "Ringworm\\tinea-groin-83.jpeg"
+      ]
+    },
+    {
+      "hash": "4c9d888d133559d083ef8c7860cb1f0b",
+      "count": 2,
+      "paths": [
+        "Ringworm\\13TineaGroin34.jpeg",
+        "Ringworm\\tinea-groin-89.jpeg"
+      ]
+    },
+    {
+      "hash": "64223ef427ff67c4b08fb6fec93d0c02",
+      "count": 2,
+      "paths": [
+        "Ringworm\\13TineaGroinBorder.jpeg",
+        "Ringworm\\tinea-groin-90.jpeg"
+      ]
+    },
+    {
+      "hash": "26d9af6302f97de3a622b0ae44e65bbf",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-beard-1.jpeg",
+        "Ringworm\\tinea-beard-8.jpeg"
+      ]
+    },
+    {
+      "hash": "879eb90b938d58ad8a4e892f48514084",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-beard-10.jpeg",
+        "Ringworm\\tinea-face-48.jpeg"
+      ]
+    },
+    {
+      "hash": "cd5e3ac938843e29af9dc89540de3d0b",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-beard-11.jpeg",
+        "Ringworm\\tinea-face-49.jpeg"
+      ]
+    },
+    {
+      "hash": "d5dd3371085d9ce2e3269616014f5fd0",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-beard-7.jpeg",
+        "Ringworm\\tinea-face-38.jpeg"
+      ]
+    },
+    {
+      "hash": "d75752d6f3f01b3c6b11eac5bc5100d0",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-beard-9.jpeg",
+        "Ringworm\\tinea-face-39.jpeg"
+      ]
+    },
+    {
+      "hash": "e5c27209bba4bb368b78e92ed844a8cb",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-body-10.jpeg",
+        "Ringworm\\tinea-hand-dorsum-9.jpeg"
+      ]
+    },
+    {
+      "hash": "25b9dbda182f48e0cecbd04814654a9d",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-body-116.jpeg",
+        "Ringworm\\tinea-incognito-14.jpeg"
+      ]
+    },
+    {
+      "hash": "2817da35e06a738017e4ae6a4269f042",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-body-117.jpeg",
+        "Ringworm\\tinea-face-56.jpeg"
+      ]
+    },
+    {
+      "hash": "32bd88b3fcfbd8c617c7275e97ec613f",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-body-127.jpeg",
+        "Ringworm\\tinea-groin-116.jpeg"
+      ]
+    },
+    {
+      "hash": "5d9ebd37a8dccefa17bcecc31d989b3f",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-body-14.jpeg",
+        "Ringworm\\tinea-body-15.jpeg"
+      ]
+    },
+    {
+      "hash": "0fbb6d69480b28d1d2f851d8225df30c",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-body-9.jpeg",
+        "Ringworm\\tinea-hand-dorsum-7.jpeg"
+      ]
+    },
+    {
+      "hash": "ecd46af900b5fa6d567cbfb88edabe30",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-foot-dorsum-1.jpeg",
+        "Ringworm\\tinea-foot-dorsum-24.jpeg"
+      ]
+    },
+    {
+      "hash": "2ce8122642219a9835d346985157c33f",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-foot-dorsum-23.jpeg",
+        "Ringworm\\tinea-foot-plantar-28.jpeg"
+      ]
+    },
+    {
+      "hash": "7e11970669f6208ac7d8a0311ba4e12c",
+      "count": 3,
+      "paths": [
+        "Ringworm\\tinea-foot-webs-1.jpeg",
+        "Ringworm\\tinea-foot-webs-25.jpeg",
+        "Ringworm\\tinea-foot-webs-7.jpeg"
+      ]
+    },
+    {
+      "hash": "476a49d856535cd4b5e8a26924a2f6a2",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-foot-webs-11.jpeg",
+        "Ringworm\\tinea-foot-webs-24.jpeg"
+      ]
+    },
+    {
+      "hash": "0de40a3fbc74e98cf739ab87f2a41ea3",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-foot-webs-13.jpeg",
+        "Ringworm\\tinea-versicolor-87.jpeg"
+      ]
+    },
+    {
+      "hash": "d76910e37a707d10f9b72d2d52bdc62f",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-foot-webs-15.jpeg",
+        "Ringworm\\tinea-foot-webs-16.jpeg"
+      ]
+    },
+    {
+      "hash": "6d717449c43581964bb1cd81b56cfd26",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-groin-123.jpeg",
+        "Ringworm\\tinea-incognito-53.jpeg"
+      ]
+    },
+    {
+      "hash": "32245f11eac2429c7deefd57668b16be",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-groin-61.jpeg",
+        "Ringworm\\tinea-incognito-3.jpeg"
+      ]
+    },
+    {
+      "hash": "5880aaad21fc6a23a35d68b46fcbd353",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-groin-62.jpeg",
+        "Ringworm\\tinea-incognito-4.jpeg"
+      ]
+    },
+    {
+      "hash": "d70691331f7fac57cc7c304f5b628551",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-groin-63.jpeg",
+        "Ringworm\\tinea-incognito-1.jpeg"
+      ]
+    },
+    {
+      "hash": "a99da0e00c758d7a7e96feb81df09696",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-groin-64.jpeg",
+        "Ringworm\\tinea-incognito-5.jpeg"
+      ]
+    },
+    {
+      "hash": "73f1d1bd7745e61a93730908a9e75fa2",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-groin-65.jpeg",
+        "Ringworm\\tinea-incognito-6.jpeg"
+      ]
+    },
+    {
+      "hash": "bec44ba08f92ace606663fd4e4903ce0",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-groin-91.jpeg",
+        "Ringworm\\tinea-incognito-7.jpeg"
+      ]
+    },
+    {
+      "hash": "3aaac0e2c4156b3f9883910649bb5195",
+      "count": 3,
+      "paths": [
+        "Ringworm\\tinea-palm-1.jpeg",
+        "Ringworm\\tinea-palm-11.jpeg",
+        "Ringworm\\tinea-palm-8.jpeg"
+      ]
+    },
+    {
+      "hash": "1720b3fbc180012d8f76c32d43b3271c",
+      "count": 2,
+      "paths": [
+        "Ringworm\\tinea-primary-lesion-1.jpeg",
+        "Ringworm\\tinea-primary-lesion-2.jpeg"
+      ]
+    },
+    {
+      "hash": "42534b36d7b5a92afc2755c134bbfed6",
+      "count": 2,
+      "paths": [
+        "Rosacea\\07SteroidRosacea43.jpeg",
+        "Rosacea\\rosacea-steroid-8.jpeg"
+      ]
+    },
+    {
+      "hash": "610b03d8b16e5e1fb1656b78670e8ab6",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-lesion-56.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-superficial-28.jpeg"
+      ]
+    },
+    {
+      "hash": "b6338cc58759eee2396df1a53feb14a1",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-lesion-60.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-lesion-86.jpeg"
+      ]
+    },
+    {
+      "hash": "c230cdb20ada2cb316847c8e184d1400",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-lesion-71.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-lesion-72.jpeg"
+      ]
+    },
+    {
+      "hash": "aa26f7432281fb29d2ffeef651b0546d",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-lesion-79.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-lesion-80.jpeg"
+      ]
+    },
+    {
+      "hash": "6a2aeb94d99cc8e2a530cb2045bbb386",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-lid-16.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-lid-17.jpeg"
+      ]
+    },
+    {
+      "hash": "9d0a09f1ea055816e591bbc1636265e7",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-lid-29.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-lid-30.jpeg"
+      ]
+    },
+    {
+      "hash": "1c94bb55b0bc6bf550c6f3689ca2a7fd",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-lip-27.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-lip-28.jpeg"
+      ]
+    },
+    {
+      "hash": "154f045244e2e540c7923c01dfa82cce",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-pigmented-30.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-pigmented-31.jpeg"
+      ]
+    },
+    {
+      "hash": "e099f81b3e0ddae6d8a9ff030aee92dc",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-pigmented-45.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-pigmented-46.jpeg"
+      ]
+    },
+    {
+      "hash": "fc09d19afc86b7acc0f33c45fcc02f1a",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-pigmented-64.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-pigmented-65.jpeg"
+      ]
+    },
+    {
+      "hash": "76ff7617fec1bec25f1e491a9588babe",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-scalp-8.jpeg",
+        "skin_cancer\\basal-cell-nevus-syndrome-18.jpeg"
+      ]
+    },
+    {
+      "hash": "57caf876f7a9d43ad4bb332b934a58a0",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\basal-cell-carcinoma-superficial-12.jpeg",
+        "skin_cancer\\basal-cell-carcinoma-superficial-13.jpeg"
+      ]
+    },
+    {
+      "hash": "6e21ac50dbe7559ef114d7717bfb4392",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\ctcl-48.jpeg",
+        "skin_cancer\\ctcl-49.jpeg"
+      ]
+    },
+    {
+      "hash": "0d855e6c63ca8e28e425588d1955bcda",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\ctcl-54.jpeg",
+        "skin_cancer\\ctcl-55.jpeg"
+      ]
+    },
+    {
+      "hash": "0bc3c725fc9b4d268d5071e52a229ede",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\malignant-melanoma-11.jpeg",
+        "skin_cancer\\malignant-melanoma-95.jpeg"
+      ]
+    },
+    {
+      "hash": "ed84abedf71fc4c3a4d1522ecef75d0f",
+      "count": 2,
+      "paths": [
+        "skin_cancer\\melanoma-mimic-21.jpeg",
+        "skin_cancer\\melanoma-mimic-23.jpeg"
+      ]
+    },
+    {
+      "hash": "e0d8ddefcd80fed3268752ac36156fe7",
+      "count": 2,
+      "paths": [
+        "Vitiligo\\Image112.jpeg",
+        "Vitiligo\\Image274.jpeg"
+      ]
+    },
+    {
+      "hash": "627b337eb22717756821662f52d92e14",
+      "count": 2,
+      "paths": [
+        "Vitiligo\\Image123.jpeg",
+        "Vitiligo\\Image381.jpeg"
+      ]
+    },
+    {
+      "hash": "93b2718a250d42fc12017ae57382e4cd",
+      "count": 2,
+      "paths": [
+        "Vitiligo\\Image143.jpeg",
+        "Vitiligo\\images402.jpeg"
+      ]
+    },
+    {
+      "hash": "e461653f60d94d9c9c4faf508d1614d9",
+      "count": 2,
+      "paths": [
+        "Vitiligo\\Image282.jpeg",
+        "Vitiligo\\images368.jpeg"
+      ]
+    },
+    {
+      "hash": "381b0ad29e59cf236655d19ec02a696a",
+      "count": 2,
+      "paths": [
+        "Vitiligo\\Image377.jpeg",
+        "Vitiligo\\images95.jpeg"
+      ]
+    },
+    {
+      "hash": "dddcf6a1ad466ce2bacfd7c55953cba7",
+      "count": 2,
+      "paths": [
+        "Vitiligo\\Image610.jpeg",
+        "Vitiligo\\vitiligo-20.jpeg"
+      ]
+    },
+    {
+      "hash": "10bfd8e5cac3ad84ce600cd977049b7a",
+      "count": 2,
+      "paths": [
+        "wrinkle\\108.jpg",
+        "wrinkle\\110.jpg"
+      ]
+    },
+    {
+      "hash": "8bf00fe0ab650c35b65724017e5ce9e0",
+      "count": 2,
+      "paths": [
+        "wrinkle\\113.jpg",
+        "wrinkle\\66.jpg"
+      ]
+    },
+    {
+      "hash": "7dd80b1b161b493df8d688444173db73",
+      "count": 2,
+      "paths": [
+        "wrinkle\\114.jpg",
+        "wrinkle\\61.jpg"
+      ]
+    },
+    {
+      "hash": "ee2d49b7129796147c26393c703c9de2",
+      "count": 2,
+      "paths": [
+        "wrinkle\\12.jpg",
+        "wrinkle\\75.jpg"
+      ]
+    },
+    {
+      "hash": "cd76cdc79d088cdce66826e9f968431d",
+      "count": 2,
+      "paths": [
+        "wrinkle\\120.jpg",
+        "wrinkle\\56.jpg"
+      ]
+    },
+    {
+      "hash": "f6340d42cb372484e8c36e6b1dd6731e",
+      "count": 2,
+      "paths": [
+        "wrinkle\\124.jpg",
+        "wrinkle\\54.jpg"
+      ]
+    },
+    {
+      "hash": "0cbbf2f3878afbedb06959371eac83c5",
+      "count": 2,
+      "paths": [
+        "wrinkle\\131.jpg",
+        "wrinkle\\46.jpg"
+      ]
+    },
+    {
+      "hash": "7e6cf8b4d92f962a30ab537731099f56",
+      "count": 2,
+      "paths": [
+        "wrinkle\\132.jpg",
+        "wrinkle\\185.jpg"
+      ]
+    },
+    {
+      "hash": "93d3743db5f359b7358f47ddb22c0634",
+      "count": 2,
+      "paths": [
+        "wrinkle\\133.jpg",
+        "wrinkle\\91.jpg"
+      ]
+    },
+    {
+      "hash": "97528f6174e72c0efdd013c6b09711c4",
+      "count": 2,
+      "paths": [
+        "wrinkle\\134.jpg",
+        "wrinkle\\44.jpg"
+      ]
+    },
+    {
+      "hash": "db8b732ea28b71f05df8753dbd333a43",
+      "count": 2,
+      "paths": [
+        "wrinkle\\14.jpg",
+        "wrinkle\\78.jpg"
+      ]
+    },
+    {
+      "hash": "10c335f33d18cca29e8c7520c202d3ce",
+      "count": 2,
+      "paths": [
+        "wrinkle\\141.jpg",
+        "wrinkle\\89.jpg"
+      ]
+    },
+    {
+      "hash": "ff6da07f9ee54b281560acf21a223fe5",
+      "count": 2,
+      "paths": [
+        "wrinkle\\144.jpg",
+        "wrinkle\\33.jpg"
+      ]
+    },
+    {
+      "hash": "a0ae7ab42d7895f4cd9ad24112c5c657",
+      "count": 2,
+      "paths": [
+        "wrinkle\\150.jpg",
+        "wrinkle\\84.jpg"
+      ]
+    },
+    {
+      "hash": "8c5a27b67c635d84f96c8fc507c5f6f6",
+      "count": 3,
+      "paths": [
+        "wrinkle\\154.jpg",
+        "wrinkle\\23.jpg",
+        "wrinkle\\83.jpg"
+      ]
+    },
+    {
+      "hash": "4567e3d330631dc85737441397d21169",
+      "count": 2,
+      "paths": [
+        "wrinkle\\155.jpg",
+        "wrinkle\\81.jpg"
+      ]
+    },
+    {
+      "hash": "a8eeb7f5d064e95fc7b2b6a5de58cf80",
+      "count": 2,
+      "paths": [
+        "wrinkle\\157.jpg",
+        "wrinkle\\18.jpg"
+      ]
+    },
+    {
+      "hash": "42fcaf274b9076c9f52693b301074596",
+      "count": 2,
+      "paths": [
+        "wrinkle\\159.jpg",
+        "wrinkle\\77.jpg"
+      ]
+    },
+    {
+      "hash": "4ca69ce204df24024165e8079b1ebaac",
+      "count": 2,
+      "paths": [
+        "wrinkle\\160.jpg",
+        "wrinkle\\76.jpg"
+      ]
+    },
+    {
+      "hash": "0d4a0ae7e268342ca12b703d498dbaee",
+      "count": 3,
+      "paths": [
+        "wrinkle\\162.jpg",
+        "wrinkle\\7.jpg",
+        "wrinkle\\72.jpg"
+      ]
+    },
+    {
+      "hash": "5a063c244652d93f363cd8acafbf7bc9",
+      "count": 2,
+      "paths": [
+        "wrinkle\\163.jpg",
+        "wrinkle\\70.jpg"
+      ]
+    },
+    {
+      "hash": "bb87011acfbe8556c24f6f2269cbc51d",
+      "count": 3,
+      "paths": [
+        "wrinkle\\164.jpg",
+        "wrinkle\\4.jpg",
+        "wrinkle\\68.jpg"
+      ]
+    },
+    {
+      "hash": "de0ea11b1e8c644e2bf770d24d0b0a50",
+      "count": 2,
+      "paths": [
+        "wrinkle\\166.jpg",
+        "wrinkle\\2.jpg"
+      ]
+    },
+    {
+      "hash": "813be778e570df52db226fc37257038b",
+      "count": 2,
+      "paths": [
+        "wrinkle\\167.jpg",
+        "wrinkle\\71.jpg"
+      ]
+    },
+    {
+      "hash": "dd98962cea0f2ca38dbcd51c2df40224",
+      "count": 2,
+      "paths": [
+        "wrinkle\\170.jpg",
+        "wrinkle\\69.jpg"
+      ]
+    },
+    {
+      "hash": "65345d3d2213860434ff1fb472d68ebc",
+      "count": 2,
+      "paths": [
+        "wrinkle\\208.jpg",
+        "wrinkle\\210.jpg"
+      ]
+    },
+    {
+      "hash": "13856c1d0111bdcd22c544f85f5d8359",
+      "count": 2,
+      "paths": [
+        "wrinkle\\222.jpg",
+        "wrinkle\\223.jpg"
+      ]
+    },
+    {
+      "hash": "5c51e8c66cd2bdbdde3fbbf8e415c21b",
+      "count": 2,
+      "paths": [
+        "wrinkle\\228.jpg",
+        "wrinkle\\43.jpg"
+      ]
+    },
+    {
+      "hash": "dc016cfba39e87be36e91ac8c919c739",
+      "count": 2,
+      "paths": [
+        "wrinkle\\251.jpg",
+        "wrinkle\\45.jpg"
+      ]
+    },
+    {
+      "hash": "c0a3278784586f161072465dd5d6a171",
+      "count": 2,
+      "paths": [
+        "wrinkle\\253.jpg",
+        "wrinkle\\49.jpg"
+      ]
+    },
+    {
+      "hash": "fa766c63dbd901c1c568270badf468fc",
+      "count": 2,
+      "paths": [
+        "wrinkle\\30.jpg",
+        "wrinkle\\86.jpg"
+      ]
+    },
+    {
+      "hash": "8e4db3630b1492b73746210bdae4bf13",
+      "count": 2,
+      "paths": [
+        "wrinkle\\Image_1.jpg",
+        "wrinkle\\Image_147.jpg"
+      ]
+    },
+    {
+      "hash": "d8bf7a79fde1a8be0a410455f1360705",
+      "count": 2,
+      "paths": [
+        "wrinkle\\Image_110.jpg",
+        "wrinkle\\Image_290.jpg"
+      ]
+    },
+    {
+      "hash": "8e8764faeedacd33d97f3a952dc40793",
+      "count": 2,
+      "paths": [
+        "wrinkle\\Image_13.jpg",
+        "wrinkle\\Image_159.jpg"
+      ]
+    },
+    {
+      "hash": "f0de1c3a4f6c99e970571ab8c905eb18",
+      "count": 2,
+      "paths": [
+        "wrinkle\\Image_14.png",
+        "wrinkle\\Image_160.png"
+      ]
+    },
+    {
+      "hash": "350ff2ab334e9ac70d5fb8ee8c7b8b53",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkle162.png",
+        "wrinkle\\wrinkle183.png"
+      ]
+    },
+    {
+      "hash": "9d188a446d7023445465d6ee550125c9",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkle170.png",
+        "wrinkle\\wrinkles134.png"
+      ]
+    },
+    {
+      "hash": "32d9bea74038a477d30c417324b8a807",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkle175.png",
+        "wrinkle\\wrinkles4.png"
+      ]
+    },
+    {
+      "hash": "7d31eae60b6c58cb04594ee27c8dc080",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkle182.png",
+        "wrinkle\\wrinkles152.png"
+      ]
+    },
+    {
+      "hash": "991e27b8a30406782bcceef27ef8adea",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkle185.png",
+        "wrinkle\\wrinkles135.png"
+      ]
+    },
+    {
+      "hash": "410fa974403c52279da33c51fc0ffb9c",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkle190.png",
+        "wrinkle\\wrinkles98.png"
+      ]
+    },
+    {
+      "hash": "7dcc2949e3da2e85850b2b19d2405aec",
+      "count": 4,
+      "paths": [
+        "wrinkle\\wrinkle191.png",
+        "wrinkle\\wrinkles1.png",
+        "wrinkle\\wrinkles11.png",
+        "wrinkle\\wrinkles117.png"
+      ]
+    },
+    {
+      "hash": "57ee3e353707facbe9fb779111bc18ac",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkle192.png",
+        "wrinkle\\wrinkles116.png"
+      ]
+    },
+    {
+      "hash": "2ae1063bd7252a3cbee37a4c43bd0634",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkles101.png",
+        "wrinkle\\wrinkles196.png"
+      ]
+    },
+    {
+      "hash": "355a35b5169495321d3dde4ac6127f33",
+      "count": 3,
+      "paths": [
+        "wrinkle\\wrinkles109.png",
+        "wrinkle\\wrinkles19.png",
+        "wrinkle\\wrinkles34.png"
+      ]
+    },
+    {
+      "hash": "63f60ad7d399b9a228a06dd3ad1a84a4",
+      "count": 3,
+      "paths": [
+        "wrinkle\\wrinkles110.png",
+        "wrinkle\\wrinkles157.png",
+        "wrinkle\\wrinkles63.png"
+      ]
+    },
+    {
+      "hash": "c81d3378a7f577efc432725fb3116a12",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkles127.png",
+        "wrinkle\\wrinkles74.png"
+      ]
+    },
+    {
+      "hash": "af470a93c760eb01ed2eecd515227de5",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkles16.png",
+        "wrinkle\\wrinkles32.png"
+      ]
+    },
+    {
+      "hash": "7dfd0de8aecfc501715624c23d1621a7",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkles18.png",
+        "wrinkle\\wrinkles38.png"
+      ]
+    },
+    {
+      "hash": "937dc5f92801254d2ab4d4bb00ae6bab",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkles20.png",
+        "wrinkle\\wrinkles73.png"
+      ]
+    },
+    {
+      "hash": "0572c1ec0a51da04168cdf5d5f89a06b",
+      "count": 2,
+      "paths": [
+        "wrinkle\\wrinkles52.png",
+        "wrinkle\\wrinkles6.png"
+      ]
+    }
+  ],
+  "duplicate_groups_count": 254,
+  "total_duplicate_images": 527
+}
